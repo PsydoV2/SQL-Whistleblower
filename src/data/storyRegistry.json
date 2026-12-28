@@ -1,20 +1,20 @@
 {
   "stories": [
     {
-      "id": "story_01_der_einbruch",
+      "id": "story_01_the_break_in",
       "title": "The Break-In",
       "description": "In the middle of the night, the security system reports a login. Find out who gained unauthorized access to the company's systems.",
       "difficulty": "easy",
       "estimatedMinutes": 20,
-      "path": "stories/story_01_der_einbruch/"
+      "path": "stories/story_01_the_break_in/"
     },
     {
-      "id": "story_02_die_geisterrechnung",
+      "id": "story_02_the_ghost_invoice",
       "title": "The Ghost Invoice",
       "description": "Money is vanishing from a haulage company, one invoice at a time. Follow the trail from the approval stamp to the bank account.",
       "difficulty": "medium",
       "estimatedMinutes": 35,
-      "path": "stories/story_02_die_geisterrechnung/"
+      "path": "stories/story_02_the_ghost_invoice/"
     }
   ]
 }

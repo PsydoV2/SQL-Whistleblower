@@ -16,14 +16,14 @@ import type { Chapter, Story } from "../src/types/story.types";
  * Eintrag, sonst schlägt der Test fehl.
  */
 const SOLUTIONS: Record<string, string[]> = {
-  story_01_der_einbruch: [
+  story_01_the_break_in: [
     `SELECT e.name FROM server_logs s JOIN employees e ON e.id = s.employee_id
      WHERE s.ip_address = '192.168.14.22' AND s.timestamp = '2024-03-11 03:14:00'`,
     `SELECT DISTINCT e.name FROM badge_logs b JOIN employees e ON e.id = b.employee_id
      WHERE b.entrance = 'Server room'
        AND b.scan_time BETWEEN '2024-03-11 00:00:00' AND '2024-03-11 06:00:00'`,
   ],
-  story_02_die_geisterrechnung: [
+  story_02_the_ghost_invoice: [
     `SELECT e.name FROM invoices i JOIN employees e ON e.id = i.approved_by
      WHERE i.amount >= 4500 AND i.amount < 5000
      GROUP BY e.id HAVING COUNT(*) >= 2 * (

@@ -1,0 +1,11 @@
+.avatar {
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #dfe8e5;
+}
+
+.avatar img {
+  display: block;
+}

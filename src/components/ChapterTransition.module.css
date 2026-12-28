@@ -37,6 +37,14 @@
   color: var(--text-bright);
 }
 
+.suspect {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font: 600 1rem var(--font-display);
+}
+
 .text {
   color: var(--text-muted);
   font-size: 0.95rem;

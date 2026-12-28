@@ -5,7 +5,6 @@ const PATHS = {
   sql: "M3 5h18v14H3zM7 10l3 2.5L7 15M12.5 15H17",
   arrest:
     "M11 14a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM21 14a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM10 10.5l1-3h2l1 3",
-  agent: "M4 10h16M7 10l1.5-5h7L17 10M6 14.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0zM13 14.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0zM11 14h2",
 };
 
 export type IconName = keyof typeof PATHS;

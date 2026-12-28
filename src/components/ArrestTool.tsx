@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
+import Avatar from "./Avatar";
 import styles from "./ArrestTool.module.css";
 
 interface ArrestToolProps {
@@ -36,13 +37,18 @@ function ArrestTool({ onSubmit, errorMessage }: ArrestToolProps) {
     return (
       <div className={styles.tool}>
         <div className={styles.confirmBox}>
-          <p className={styles.confirmQuestion}>
-            Haftbefehl gegen <strong>{pendingName}</strong> ausstellen?
-          </p>
-          <p className={styles.confirmWarning}>
-            Eine Verhaftung ist folgenschwer. Stell sicher, dass die Beweislage
-            eindeutig ist.
-          </p>
+          <div className={styles.suspect}>
+            <Avatar name={pendingName} size={72} />
+            <div>
+              <p className={styles.confirmQuestion}>
+                Haftbefehl gegen <strong>{pendingName}</strong> ausstellen?
+              </p>
+              <p className={styles.confirmWarning}>
+                Eine Verhaftung ist folgenschwer. Stell sicher, dass die
+                Beweislage eindeutig ist.
+              </p>
+            </div>
+          </div>
           <div className={styles.confirmRow}>
             <button
               className={styles.cancelButton}

@@ -47,7 +47,7 @@ const WINDOW_CONFIG: Record<WindowKey, WindowConfig> = {
   evidence: { label: "Beweise", glyph: <Icon name="evidence" />, width: 440, height: 430, position: { x: 148, y: 90 } },
   tables: { label: "Tabellen", glyph: <Icon name="tables" />, width: 460, height: 380, position: { x: 128, y: 280 } },
   sql: { label: "SQL-Konsole", glyph: <Icon name="sql" />, width: 660, height: 640, position: { x: 604, y: 20 } },
-  arrest: { label: "Arrest-Tool", glyph: <Icon name="arrest" />, width: 440, height: 240, position: { x: 128, y: 420 } },
+  arrest: { label: "Arrest-Tool", glyph: <Icon name="arrest" />, width: 440, height: 260, position: { x: 128, y: 400 } },
 };
 
 const DESKTOP_ICON_ORDER: WindowKey[] = [
@@ -443,6 +443,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
         <ChapterTransition
           eyebrow="Richtige Spur"
           title={`Kapitel ${currentChapterNumber} abgeschlossen`}
+          suspect={currentChapter.solution.value}
           text={currentChapter.debrief}
           buttonLabel={`Weiter zu Kapitel ${transition.nextChapter}`}
           onContinue={() => handleContinueToNextChapter(transition.nextChapter)}
@@ -452,6 +453,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
         <ChapterTransition
           eyebrow="Fall abgeschlossen"
           title={loadedStory.story.title}
+          suspect={currentChapter.solution.value}
           text={currentChapter.debrief}
           rating={{
             stars: formatStars(transition.stars),

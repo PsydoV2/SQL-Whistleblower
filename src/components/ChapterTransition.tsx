@@ -1,8 +1,11 @@
+import Avatar from "./Avatar";
 import styles from "./ChapterTransition.module.css";
 
 interface ChapterTransitionProps {
   eyebrow: string;
   title: string;
+  /** Verhaftete Person, deren Porträt gezeigt wird. */
+  suspect: string;
   text: string;
   rating?: { stars: string; label: string; detail: string };
   buttonLabel: string;
@@ -12,6 +15,7 @@ interface ChapterTransitionProps {
 function ChapterTransition({
   eyebrow,
   title,
+  suspect,
   text,
   rating,
   buttonLabel,
@@ -22,6 +26,10 @@ function ChapterTransition({
       <div className={styles.card}>
         <span className={styles.eyebrow}>{eyebrow}</span>
         <h2 className={styles.title}>{title}</h2>
+        <div className={styles.suspect}>
+          <Avatar name={suspect} size={96} />
+          {suspect}
+        </div>
         <p className={styles.text}>{text}</p>
         {rating && (
           <div className={styles.rating}>

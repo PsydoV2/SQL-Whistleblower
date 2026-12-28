@@ -52,18 +52,6 @@
   gap: 0.8rem;
 }
 
-.avatar {
-  width: 110px;
-  height: 110px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3.4rem;
-  background: var(--chrome);
-  color: var(--mark);
-}
-
 .userName {
   font-size: 1.3rem;
   font-weight: 600;

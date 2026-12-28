@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import Icon from "./Icon";
+import Avatar from "./Avatar";
 import styles from "./LoginScreen.module.css";
 
 interface LoginScreenProps {
@@ -40,9 +40,7 @@ function LoginScreen({ storyTitle, onLogin, onCancel }: LoginScreenProps) {
       </div>
 
       <div className={styles.tile}>
-        <div className={styles.avatar} aria-hidden="true">
-          <Icon name="agent" />
-        </div>
+        <Avatar name="Ermittler" size={120} />
         <div className={styles.userName}>Ermittler</div>
 
         {loggingIn ? (

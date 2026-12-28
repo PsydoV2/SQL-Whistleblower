@@ -73,3 +73,8 @@ leitet das Spiel aus den Werten ab. Die genauen Typen stehen in `src/types/story
 Pro Fall gibt es bis zu drei Sterne. Eine Fehlverhaftung zählt zwei Strafpunkte, ein Hinweis
 einen: bis 1 Punkt drei Sterne, bis 4 Punkte zwei, darüber einer. Namen, die in keiner Tabelle
 vorkommen, gelten als Tippfehler und kosten nichts.
+
+## Porträts
+
+Die Porträts zeichnet [DiceBear](https://www.dicebear.com/) lokal im Browser aus dem Namen der
+Person, ohne Anfrage an einen Server. Stil: „Notionists“ von Zoish (CC0 1.0).

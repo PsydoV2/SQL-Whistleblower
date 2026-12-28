@@ -6,14 +6,19 @@
 
 .headerRow {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  align-items: center;
+  gap: 0.8rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border-dim);
   font-size: 0.85rem;
 }
 
-.headerRow span {
+.headerText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.headerText span {
   color: var(--text-faint);
   margin-right: 0.4rem;
 }

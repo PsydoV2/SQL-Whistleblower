@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { QueryResult } from "../engine/sqlEngine";
 import styles from "./ResultsPane.module.css";
 
@@ -43,8 +44,9 @@ function ResultsPane({ results, error }: ResultsPaneProps) {
           <table className={styles.table}>
             <thead>
               <tr>
-                {result.columns.map((col) => (
-                  <th key={col}>{col}</th>
+                {result.columns.map((col, colIndex) => (
+                  // JOINs liefern oft gleichnamige Spalten, daher der Index.
+                  <th key={colIndex}>{col}</th>
                 ))}
               </tr>
             </thead>
@@ -58,11 +60,17 @@ function ResultsPane({ results, error }: ResultsPaneProps) {
               ))}
             </tbody>
           </table>
-          <div className={styles.rowCount}>{result.rows.length} Zeile(n)</div>
+          <div className={styles.rowCount}>
+            {result.countCapped && "über "}
+            {result.totalRows.toLocaleString("de-DE")} Zeile(n)
+            {result.totalRows > result.rows.length &&
+              `, angezeigt werden die ersten ${result.rows.length}`}
+          </div>
         </div>
       ))}
     </div>
   );
 }
 
-export default ResultsPane;
+// Beim Ziehen eines Fensters soll die Tabelle nicht neu gerendert werden.
+export default memo(ResultsPane);

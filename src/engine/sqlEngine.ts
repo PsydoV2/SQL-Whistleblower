@@ -1,15 +1,19 @@
-import initSqlJs, { type Database, type SqlValue } from "sql.js";
+import initSqlJs, { type Database, type SqlJsStatic, type SqlValue } from "sql.js";
 import type { TableData } from "../types/story.types";
+import { inferColumnType } from "./columnTypes";
 
-let sqlJsPromise: ReturnType<typeof initSqlJs> | null = null;
+/** So viele Zeilen werden pro Ergebnis höchstens übertragen und angezeigt. */
+export const MAX_RESULT_ROWS = 500;
 
-function getSqlJs() {
-  if (!sqlJsPromise) {
-    sqlJsPromise = initSqlJs({
-      locateFile: (file) => `${import.meta.env.BASE_URL}${file}`,
-    });
-  }
-  return sqlJsPromise;
+/** Bis hierhin wird weitergezählt, danach heißt es nur noch "mehr als". */
+export const MAX_COUNTED_ROWS = 100_000;
+
+export function loadSqlJs(wasmBaseUrl?: string): Promise<SqlJsStatic> {
+  return initSqlJs(
+    wasmBaseUrl === undefined
+      ? undefined
+      : { locateFile: (file) => `${wasmBaseUrl}${file}` },
+  );
 }
 
 function quoteIdentifier(name: string): string {
@@ -25,16 +29,19 @@ function toBindValue(value: string | number | boolean | null): SqlValue {
 
 /**
  * Baut aus den Tabellendaten eines Kapitels (baseTables + kumulierte
- * additionalTables) eine frische in-memory SQLite-Datenbank.
+ * additionalTables) eine frische in-memory SQLite-Datenbank. Die Spalten
+ * bekommen Typen, damit auch Vergleiche wie `employee_id = '1'` greifen.
  */
-export async function buildDatabase(
+export function createDatabase(
+  SQL: SqlJsStatic,
   tables: Record<string, TableData>,
-): Promise<Database> {
-  const SQL = await getSqlJs();
+): Database {
   const db = new SQL.Database();
 
   for (const [tableName, table] of Object.entries(tables)) {
-    const columnsSql = table.columns.map(quoteIdentifier).join(", ");
+    const columnsSql = table.columns
+      .map((col, i) => `${quoteIdentifier(col)} ${inferColumnType(table.rows, i)}`)
+      .join(", ");
     db.run(`CREATE TABLE ${quoteIdentifier(tableName)} (${columnsSql});`);
 
     if (table.rows.length === 0) {
@@ -42,8 +49,9 @@ export async function buildDatabase(
     }
 
     const placeholders = table.columns.map(() => "?").join(", ");
-    const insertSql = `INSERT INTO ${quoteIdentifier(tableName)} (${columnsSql}) VALUES (${placeholders});`;
-    const stmt = db.prepare(insertSql);
+    const stmt = db.prepare(
+      `INSERT INTO ${quoteIdentifier(tableName)} VALUES (${placeholders});`,
+    );
     for (const row of table.rows) {
       stmt.run(row.map(toBindValue));
     }
@@ -55,18 +63,39 @@ export async function buildDatabase(
 
 export interface QueryResult {
   columns: string[];
+  /** Höchstens MAX_RESULT_ROWS Zeilen. */
   rows: SqlValue[][];
+  /** Tatsächliche Zeilenzahl, gezählt bis MAX_COUNTED_ROWS. */
+  totalRows: number;
+  /** true, wenn das Zählen bei MAX_COUNTED_ROWS abgebrochen wurde. */
+  countCapped: boolean;
 }
 
 /**
- * Führt beliebiges SQL gegen die übergebene Datenbank aus. Wirft bei
- * ungültigem SQL eine Error-Instanz, die vom Aufrufer (SqlConsole)
- * abgefangen und angezeigt werden soll.
+ * Führt beliebiges SQL (auch mehrere Statements) aus. Wirft bei ungültigem
+ * SQL eine Error-Instanz. Statements ohne Ergebnisspalten (z. B. UPDATE)
+ * liefern kein QueryResult.
  */
-export function runQuery(db: Database, sqlString: string): QueryResult[] {
-  const results = db.exec(sqlString);
-  return results.map((result) => ({
-    columns: result.columns,
-    rows: result.values,
-  }));
+export function runQuery(db: Database, sql: string): QueryResult[] {
+  const results: QueryResult[] = [];
+  for (const stmt of db.iterateStatements(sql)) {
+    const columns = stmt.getColumnNames();
+    const rows: SqlValue[][] = [];
+    let totalRows = 0;
+    let countCapped = false;
+    while (stmt.step()) {
+      if (totalRows >= MAX_COUNTED_ROWS) {
+        countCapped = true;
+        break;
+      }
+      totalRows++;
+      if (rows.length < MAX_RESULT_ROWS) {
+        rows.push(stmt.get());
+      }
+    }
+    if (columns.length > 0) {
+      results.push({ columns, rows, totalRows, countCapped });
+    }
+  }
+  return results;
 }

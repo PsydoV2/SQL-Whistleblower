@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import type { TableData } from "../types/story.types";
+import { inferColumnType } from "../engine/columnTypes";
 import styles from "./TableViewer.module.css";
 
 interface TableViewerProps {
@@ -7,22 +8,8 @@ interface TableViewerProps {
   onInsert: (token: string) => void;
 }
 
-// Leitet einen groben SQL-Typ aus den vorhandenen Werten einer Spalte ab.
 // Die konkreten Werte werden bewusst NICHT angezeigt – nur das Schema –,
 // damit der Fall nicht durch bloßes Ablesen der Tabelle gelöst werden kann.
-function inferColumnType(rows: TableData["rows"], colIndex: number): string {
-  for (const row of rows) {
-    const value = row[colIndex];
-    if (value === null || value === undefined) continue;
-    if (typeof value === "boolean") return "BOOLEAN";
-    if (typeof value === "number") {
-      return Number.isInteger(value) ? "INTEGER" : "REAL";
-    }
-    return "TEXT";
-  }
-  return "TEXT";
-}
-
 function TableViewer({ tables, onInsert }: TableViewerProps) {
   const tableNames = Object.keys(tables);
   const [selected, setSelected] = useState(tableNames[0] ?? null);
@@ -102,4 +89,4 @@ function TableViewer({ tables, onInsert }: TableViewerProps) {
   );
 }
 
-export default TableViewer;
+export default memo(TableViewer);

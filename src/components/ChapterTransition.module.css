@@ -17,7 +17,9 @@
   border-radius: 10px;
   box-shadow: 0 16px 40px rgba(10, 30, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   padding: 2rem;
-  max-width: 500px;
+  max-width: 520px;
+  max-height: 100%;
+  overflow-y: auto;
   width: 100%;
   text-align: center;
   display: flex;
@@ -41,6 +43,27 @@
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.5;
+  margin: 0;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.stars {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  color: #c98a00;
+}
+
+.ratingDetail {
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .continueButton {

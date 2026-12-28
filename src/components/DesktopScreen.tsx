@@ -1,16 +1,20 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { Database } from "sql.js";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   loadFullStory,
   mergeTablesUpToChapter,
   type LoadedStory,
 } from "../engine/storyLoader";
-import { buildDatabase, runQuery, type QueryResult } from "../engine/sqlEngine";
+import type { QueryResult } from "../engine/sqlEngine";
 import {
   getStoryProgress,
-  setChapterProgress,
-  markStoryCompleted,
+  resumeStory,
+  startNewRun,
+  updateStoryProgress,
+  type StoryProgress,
 } from "../engine/progressStore";
+import { formatStars, judgeArrest, rateRun } from "../engine/verdict";
+import { useStoryDatabase } from "../hooks/useStoryDatabase";
+import { useWindowManager, type WindowDefaults } from "../hooks/useWindowManager";
 import MailClient from "./MailClient";
 import EvidenceFolder from "./EvidenceFolder";
 import TableViewer from "./TableViewer";
@@ -18,10 +22,7 @@ import SqlConsole, { type SqlRunInfo } from "./SqlConsole";
 import ResultsPane from "./ResultsPane";
 import ArrestTool from "./ArrestTool";
 import ChapterTransition from "./ChapterTransition";
-import FloatingWindow, {
-  type WindowPosition,
-  type WindowSize,
-} from "./FloatingWindow";
+import FloatingWindow from "./FloatingWindow";
 import Taskbar from "./Taskbar";
 import PanicOverlay from "./PanicOverlay";
 import styles from "./DesktopScreen.module.css";
@@ -34,12 +35,9 @@ interface DesktopScreenProps {
 
 type WindowKey = "mail" | "evidence" | "tables" | "sql" | "results" | "arrest";
 
-interface WindowConfig {
+interface WindowConfig extends WindowDefaults {
   label: string;
   glyph: string;
-  width: number;
-  height: number;
-  position: WindowPosition;
 }
 
 const WINDOW_CONFIG: Record<WindowKey, WindowConfig> = {
@@ -89,55 +87,79 @@ const DESKTOP_ICON_ORDER: WindowKey[] = [
   "arrest",
 ];
 
-interface OpenWindow {
-  key: WindowKey;
-  position: WindowPosition;
-  size: WindowSize;
-  zIndex: number;
-  minimized: boolean;
-  maximized: boolean;
-}
-
 type Transition =
   | { kind: "chapter"; nextChapter: number }
-  | { kind: "completed" };
+  | { kind: "completed"; stars: number };
 
 const HISTORY_LIMIT = 20;
+const DEFAULT_SQL = "SELECT * FROM employees;";
+
+function countLabel(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
 
 function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps) {
   const [loadedStory, setLoadedStory] = useState<LoadedStory | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [currentChapterNumber, setCurrentChapterNumber] = useState(1);
 
-  const [db, setDb] = useState<Database | null>(null);
-  const [dbError, setDbError] = useState<string | null>(null);
-
-  const [openWindows, setOpenWindows] = useState<OpenWindow[]>([]);
-  const nextZIndexRef = useRef(10);
   const desktopRef = useRef<HTMLDivElement | null>(null);
+  const wm = useWindowManager(WINDOW_CONFIG, desktopRef);
+  const { open: openWindow, resetTo: resetWindowsTo } = wm;
 
   const [queryResults, setQueryResults] = useState<QueryResult[] | null>(null);
   const [queryError, setQueryError] = useState<string | null>(null);
-  const [sqlText, setSqlText] = useState("SELECT * FROM employees;");
+  const [queryRunning, setQueryRunning] = useState(false);
+  // Wird bei jedem Kapitelwechsel/Reset erhöht, damit verspätete Antworten
+  // alter Abfragen verworfen werden.
+  const queryTokenRef = useRef(0);
+  const [sqlText, setSqlText] = useState(DEFAULT_SQL);
   const [sqlHistory, setSqlHistory] = useState<string[]>([]);
   const [sqlLastRun, setSqlLastRun] = useState<SqlRunInfo | null>(null);
   const sqlInsertRef = useRef<((token: string) => void) | null>(null);
 
   const [revealedHints, setRevealedHints] = useState(0);
+  const [hintsUsed, setHintsUsed] = useState(0);
+  const [wrongArrests, setWrongArrests] = useState(0);
   const [arrestError, setArrestError] = useState<string | null>(null);
   const [transition, setTransition] = useState<Transition | null>(null);
   const [panicActive, setPanicActive] = useState(false);
 
-  function makeWindow(key: WindowKey): OpenWindow {
-    return {
-      key,
-      position: WINDOW_CONFIG[key].position,
-      size: { width: WINDOW_CONFIG[key].width, height: WINDOW_CONFIG[key].height },
-      zIndex: nextZIndexRef.current++,
-      minimized: false,
-      maximized: false,
-    };
-  }
+  const cumulativeTables = useMemo(
+    () =>
+      loadedStory &&
+      mergeTablesUpToChapter(
+        loadedStory.story,
+        loadedStory.chapters,
+        currentChapterNumber,
+      ),
+    [loadedStory, currentChapterNumber],
+  );
+  const database = useStoryDatabase(cumulativeTables);
+
+  const clearQueryState = useCallback(() => {
+    queryTokenRef.current++;
+    setQueryRunning(false);
+    setQueryResults(null);
+    setQueryError(null);
+    setSqlLastRun(null);
+  }, []);
+
+  const applyProgress = useCallback(
+    (progress: StoryProgress) => {
+      setCurrentChapterNumber(progress.currentChapter);
+      setSqlText(progress.sqlText ?? DEFAULT_SQL);
+      setSqlHistory(progress.sqlHistory);
+      setRevealedHints(progress.revealedHints);
+      setHintsUsed(progress.hintsUsed);
+      setWrongArrests(progress.wrongArrests);
+      setArrestError(null);
+      setTransition(null);
+      clearQueryState();
+      resetWindowsTo("mail");
+    },
+    [clearQueryState, resetWindowsTo],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -145,11 +167,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
       .then((loaded) => {
         if (cancelled) return;
         setLoadedStory(loaded);
-        const progress = getStoryProgress(storyId);
-        const startChapter = progress?.currentChapter ?? 1;
-        setCurrentChapterNumber(startChapter);
-        setChapterProgress(storyId, startChapter);
-        setOpenWindows([makeWindow("mail")]);
+        applyProgress(resumeStory(storyId, loaded.chapters.length));
       })
       .catch((err) => {
         if (!cancelled) {
@@ -159,43 +177,17 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
     return () => {
       cancelled = true;
     };
-  }, [storyPath, storyId]);
+  }, [storyPath, storyId, applyProgress]);
 
+  // Editorinhalt und Verlauf überstehen so auch ein Neuladen der Seite.
   useEffect(() => {
     if (!loadedStory) return;
-    let cancelled = false;
-    const tables = mergeTablesUpToChapter(
-      loadedStory.story,
-      loadedStory.chapters,
-      currentChapterNumber,
+    const id = window.setTimeout(
+      () => updateStoryProgress(storyId, { sqlText, sqlHistory }),
+      300,
     );
-    buildDatabase(tables)
-      .then((newDb) => {
-        if (cancelled) {
-          newDb.close();
-          return;
-        }
-        setDb((prevDb) => {
-          prevDb?.close();
-          return newDb;
-        });
-        setQueryResults(null);
-        setQueryError(null);
-        setSqlLastRun(null);
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setDbError(err instanceof Error ? err.message : String(err));
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [loadedStory, currentChapterNumber]);
-
-  useEffect(() => {
-    setRevealedHints(0);
-  }, [currentChapterNumber]);
+    return () => window.clearTimeout(id);
+  }, [loadedStory, storyId, sqlText, sqlHistory]);
 
   // Boss-Key: öffnet sofort einen echten, unauffälligen Tab (Google) im
   // Vordergrund und überdeckt den Spiel-Tab mit einer neutralen Ansicht.
@@ -218,193 +210,154 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
     return () => window.removeEventListener("keydown", handleKey);
   }, [panicActive]);
 
-  useEffect(() => {
-    return () => {
-      db?.close();
-    };
-  }, [db]);
-
-  const cumulativeTables = useMemo(() => {
-    if (!loadedStory) return {};
-    return mergeTablesUpToChapter(
-      loadedStory.story,
-      loadedStory.chapters,
-      currentChapterNumber,
-    );
-  }, [loadedStory, currentChapterNumber]);
-
   const currentChapter = loadedStory?.chapters.find(
     (chapter) => chapter.chapterNumber === currentChapterNumber,
   );
 
-  const visibleWindows = openWindows.filter((win) => !win.minimized);
-  const topZIndex = visibleWindows.reduce(
-    (max, win) => Math.max(max, win.zIndex),
-    -Infinity,
-  );
-
-  function openWindow(key: WindowKey) {
-    setOpenWindows((prev) => {
-      if (prev.some((win) => win.key === key)) {
-        return prev.map((win) =>
-          win.key === key
-            ? { ...win, minimized: false, zIndex: nextZIndexRef.current++ }
-            : win,
-        );
-      }
-      return [...prev, makeWindow(key)];
-    });
-  }
-
-  function closeWindow(key: WindowKey) {
-    setOpenWindows((prev) => prev.filter((win) => win.key !== key));
-  }
-
-  function focusWindow(key: WindowKey) {
-    setOpenWindows((prev) =>
-      prev.map((win) =>
-        win.key === key ? { ...win, zIndex: nextZIndexRef.current++ } : win,
-      ),
-    );
-  }
-
-  function minimizeWindow(key: WindowKey) {
-    setOpenWindows((prev) =>
-      prev.map((win) => (win.key === key ? { ...win, minimized: true } : win)),
-    );
-  }
-
-  function toggleMaximizeWindow(key: WindowKey) {
-    setOpenWindows((prev) =>
-      prev.map((win) =>
-        win.key === key
-          ? { ...win, maximized: !win.maximized, zIndex: nextZIndexRef.current++ }
-          : win,
-      ),
-    );
-  }
-
   function handleTaskbarClick(key: WindowKey) {
-    const win = openWindows.find((w) => w.key === key);
+    const win = wm.windows.find((w) => w.key === key);
     if (!win) return;
     if (win.minimized) {
       openWindow(key);
-    } else if (win.zIndex === topZIndex) {
-      minimizeWindow(key);
+    } else if (win.zIndex === wm.topZIndex) {
+      wm.minimize(key);
     } else {
-      focusWindow(key);
+      wm.focus(key);
     }
   }
 
-  function moveWindow(key: WindowKey, position: WindowPosition) {
-    const rect = desktopRef.current?.getBoundingClientRect();
-    const maxX = rect ? Math.max(0, rect.width - 120) : position.x;
-    const maxY = rect ? Math.max(0, rect.height - 40) : position.y;
-    const clamped = {
-      x: Math.min(Math.max(position.x, 0), maxX),
-      y: Math.min(Math.max(position.y, 0), maxY),
-    };
-    setOpenWindows((prev) =>
-      prev.map((win) => (win.key === key ? { ...win, position: clamped } : win)),
-    );
-  }
-
-  function resizeWindow(key: WindowKey, size: WindowSize) {
-    setOpenWindows((prev) =>
-      prev.map((win) => (win.key === key ? { ...win, size } : win)),
-    );
-  }
-
-  function insertIntoSql(token: string) {
-    const sqlWin = openWindows.find((win) => win.key === "sql");
-    if (sqlWin && !sqlWin.minimized && sqlInsertRef.current) {
-      sqlInsertRef.current(token);
-    } else {
+  const sqlWindow = wm.windows.find((win) => win.key === "sql");
+  const sqlVisible = sqlWindow !== undefined && !sqlWindow.minimized;
+  const insertIntoSql = useCallback(
+    (token: string) => {
+      if (sqlVisible && sqlInsertRef.current) {
+        sqlInsertRef.current(token);
+        return;
+      }
       setSqlText((prev) => {
         const needsSpace = prev.length > 0 && !/\s$/.test(prev);
         return prev + (needsSpace ? " " : "") + token;
       });
       openWindow("sql");
-    }
-  }
+    },
+    [sqlVisible, openWindow],
+  );
 
-  function handleRunQuery(sql: string) {
+  async function handleRunQuery(sql: string) {
+    if (queryRunning) return;
+    const token = ++queryTokenRef.current;
     const time = new Date().toLocaleTimeString("de-DE");
-    if (!db) {
-      setQueryResults(null);
-      setQueryError("Datenbank wird noch geladen, bitte kurz warten.");
-      setSqlLastRun({ time, summary: "Datenbank lädt noch", ok: false });
-      openWindow("results");
-      return;
-    }
-    const start = performance.now();
+    const trimmed = sql.trim();
+    setQueryRunning(true);
+    setSqlHistory((prev) =>
+      [trimmed, ...prev.filter((q) => q !== trimmed)].slice(0, HISTORY_LIMIT),
+    );
     try {
-      const result = runQuery(db, sql);
-      const duration = Math.max(1, Math.round(performance.now() - start));
-      const rowCount = result.reduce((sum, r) => sum + r.rows.length, 0);
-      setQueryResults(result);
+      const { results, durationMs } = await database.run(sql);
+      if (token !== queryTokenRef.current) return;
+      const rowCount = results.reduce((sum, r) => sum + r.totalRows, 0);
+      const capped = results.some((r) => r.countCapped);
+      setQueryResults(results);
       setQueryError(null);
       setSqlLastRun({
         time,
-        summary: `${rowCount} Zeile(n) · ${duration} ms`,
+        summary: `${capped ? "über " : ""}${rowCount.toLocaleString("de-DE")} Zeile(n) · ${Math.max(1, Math.round(durationMs))} ms`,
         ok: true,
       });
     } catch (err) {
+      if (token !== queryTokenRef.current) return;
       setQueryResults(null);
       setQueryError(err instanceof Error ? err.message : String(err));
       setSqlLastRun({ time, summary: "Fehler in der Abfrage", ok: false });
     }
-    setSqlHistory((prev) => {
-      const trimmed = sql.trim();
-      if (prev[0] === trimmed) return prev;
-      return [trimmed, ...prev.filter((q) => q !== trimmed)].slice(
-        0,
-        HISTORY_LIMIT,
-      );
-    });
+    setQueryRunning(false);
     openWindow("results");
   }
 
+  async function handleResetDatabase() {
+    clearQueryState();
+    const token = queryTokenRef.current;
+    const time = new Date().toLocaleTimeString("de-DE");
+    let info: SqlRunInfo = {
+      time,
+      summary: "Datenbank zurückgesetzt",
+      ok: true,
+    };
+    try {
+      await database.reset();
+    } catch {
+      info = { time, summary: "Zurücksetzen fehlgeschlagen", ok: false };
+    }
+    if (token === queryTokenRef.current) setSqlLastRun(info);
+  }
+
   function handleRevealHint() {
-    if (!currentChapter) return;
-    setRevealedHints((count) =>
-      Math.min(count + 1, currentChapter.hints.length),
-    );
+    if (!currentChapter || revealedHints >= currentChapter.hints.length) return;
+    setRevealedHints(revealedHints + 1);
+    setHintsUsed(hintsUsed + 1);
+    updateStoryProgress(storyId, {
+      revealedHints: revealedHints + 1,
+      hintsUsed: hintsUsed + 1,
+    });
   }
 
   function handleArrestSubmit(name: string) {
-    if (!loadedStory || !currentChapter) return;
+    if (!loadedStory || !currentChapter || !cumulativeTables) return;
 
-    const isCorrect =
-      name.trim().toLowerCase() ===
-      currentChapter.solution.value.trim().toLowerCase();
-
-    if (!isCorrect) {
-      setArrestError(`"${name}" ist nicht die gesuchte Person. Versuch es erneut.`);
+    const verdict = judgeArrest(
+      name,
+      currentChapter.solution.value,
+      cumulativeTables,
+    );
+    if (verdict === "unknown") {
+      setArrestError(
+        `"${name}" taucht in keiner Tabelle auf. Prüfe die Schreibweise. Das zählt nicht als Fehlverhaftung.`,
+      );
+      return;
+    }
+    if (verdict === "wrong") {
+      setWrongArrests(wrongArrests + 1);
+      updateStoryProgress(storyId, { wrongArrests: wrongArrests + 1 });
+      setArrestError(
+        `"${name}" ist nicht die gesuchte Person. Das war Fehlverhaftung Nr. ${wrongArrests + 1} und kostet Bewertung.`,
+      );
       return;
     }
 
     setArrestError(null);
-    const isLastChapter = currentChapterNumber >= loadedStory.chapters.length;
-
-    if (isLastChapter) {
-      markStoryCompleted(storyId);
-      setTransition({ kind: "completed" });
-    } else {
+    if (currentChapterNumber < loadedStory.chapters.length) {
       setTransition({ kind: "chapter", nextChapter: currentChapterNumber + 1 });
+      return;
     }
+    const stars = rateRun(wrongArrests, hintsUsed);
+    const previousBest = getStoryProgress(storyId)?.bestStars ?? 0;
+    updateStoryProgress(storyId, {
+      completed: true,
+      runFinished: true,
+      bestStars: Math.max(stars, previousBest),
+    });
+    setTransition({ kind: "completed", stars });
   }
 
   function handleContinueToNextChapter(nextChapter: number) {
-    setChapterProgress(storyId, nextChapter);
-    setCurrentChapterNumber(nextChapter);
-    setArrestError(null);
-    setOpenWindows([makeWindow("mail")]);
-    setTransition(null);
+    applyProgress(
+      updateStoryProgress(storyId, {
+        currentChapter: nextChapter,
+        revealedHints: 0,
+        sqlText,
+        sqlHistory,
+      }),
+    );
+  }
+
+  function handleRestartStory() {
+    applyProgress(startNewRun(storyId));
+    // In Kapitel 1 bleiben die Tabellen gleich, daher ausdrücklich zurücksetzen.
+    if (currentChapterNumber === 1) void handleResetDatabase();
   }
 
   function renderWindowContent(key: WindowKey) {
-    if (!currentChapter) return null;
+    if (!currentChapter || !cumulativeTables) return null;
     switch (key) {
       case "mail":
         return <MailClient mail={currentChapter.briefingMail} />;
@@ -420,13 +373,13 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
       case "tables":
         return <TableViewer tables={cumulativeTables} onInsert={insertIntoSql} />;
       case "sql":
-        return dbError ? (
-          <div className={styles.centered}>Datenbank-Fehler: {dbError}</div>
-        ) : (
+        return (
           <SqlConsole
             value={sqlText}
             onChange={setSqlText}
             onRun={handleRunQuery}
+            onReset={handleResetDatabase}
+            running={queryRunning}
             history={sqlHistory}
             lastRun={sqlLastRun}
             insertRef={sqlInsertRef}
@@ -477,7 +430,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
           ))}
         </div>
 
-        {openWindows.map((win) => (
+        {wm.windows.map((win) => (
           <FloatingWindow
             key={win.key}
             title={WINDOW_CONFIG[win.key].label}
@@ -487,12 +440,12 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
             zIndex={win.zIndex}
             minimized={win.minimized}
             maximized={win.maximized}
-            onClose={() => closeWindow(win.key)}
-            onFocus={() => focusWindow(win.key)}
-            onMinimize={() => minimizeWindow(win.key)}
-            onToggleMaximize={() => toggleMaximizeWindow(win.key)}
-            onMove={(position) => moveWindow(win.key, position)}
-            onResize={(size) => resizeWindow(win.key, size)}
+            onClose={() => wm.close(win.key)}
+            onFocus={() => wm.focus(win.key)}
+            onMinimize={() => wm.minimize(win.key)}
+            onToggleMaximize={() => wm.toggleMaximize(win.key)}
+            onMove={(position) => wm.move(win.key, position)}
+            onResize={(size) => wm.resize(win.key, size)}
           >
             {renderWindowContent(win.key)}
           </FloatingWindow>
@@ -502,23 +455,24 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
       <Taskbar
         storyTitle={loadedStory.story.title}
         chapterLabel={`Kapitel ${currentChapter.chapterNumber}: ${currentChapter.title}`}
-        windows={openWindows.map((win) => ({
+        windows={wm.windows.map((win) => ({
           key: win.key,
           label: WINDOW_CONFIG[win.key].label,
           glyph: WINDOW_CONFIG[win.key].glyph,
-          isActive: !win.minimized && win.zIndex === topZIndex,
+          isActive: !win.minimized && win.zIndex === wm.topZIndex,
           isMinimized: win.minimized,
         }))}
         onWindowButtonClick={(key) => handleTaskbarClick(key as WindowKey)}
         onExitToMenu={onExitToMenu}
+        onRestart={handleRestartStory}
         onPanic={triggerPanic}
       />
 
       {transition?.kind === "chapter" && (
         <ChapterTransition
-          eyebrow="Fall gelöst"
+          eyebrow="Richtige Spur"
           title={`Kapitel ${currentChapterNumber} abgeschlossen`}
-          text="Gute Arbeit. Die Ermittlung geht weiter - im nächsten Kapitel tauchen neue Beweise auf."
+          text={currentChapter.debrief}
           buttonLabel={`Weiter zu Kapitel ${transition.nextChapter}`}
           onContinue={() => handleContinueToNextChapter(transition.nextChapter)}
         />
@@ -527,7 +481,12 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
         <ChapterTransition
           eyebrow="Fall abgeschlossen"
           title={loadedStory.story.title}
-          text="Du hast den Fall vollständig gelöst. Gut gemacht, Ermittler."
+          text={currentChapter.debrief}
+          rating={{
+            stars: formatStars(transition.stars),
+            label: `${transition.stars} von 3 Sternen`,
+            detail: `${countLabel(wrongArrests, "Fehlverhaftung", "Fehlverhaftungen")}, ${countLabel(hintsUsed, "Hinweis", "Hinweise")}`,
+          }}
           buttonLabel="Zurück zum Hauptmenü"
           onContinue={onExitToMenu}
         />

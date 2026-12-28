@@ -45,31 +45,47 @@ function validateTables(
   }
 }
 
-/**
- * Lädt die story.json einer Story vom angegebenen Pfad (z. B.
- * "/stories/story_01_der_einbruch/") und validiert die Grundstruktur der
- * baseTables.
- */
-export async function loadStory(path: string): Promise<Story> {
-  const story = await fetchJson<Story>(`${path}story.json`);
-  validateTables(story.baseTables, `Story "${story.id}"`);
-  return story;
+function requireText(value: unknown, field: string, context: string): void {
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new StoryValidationError(`${context}: "${field}" fehlt oder ist leer.`);
+  }
 }
 
-/**
- * Lädt eine einzelne Kapitel-JSON-Datei und validiert deren
- * additionalTables.
- */
-export async function loadChapter(
-  path: string,
-  fileName: string,
-): Promise<Chapter> {
-  const chapter = await fetchJson<Chapter>(`${path}${fileName}`);
-  validateTables(
-    chapter.additionalTables,
-    `Kapitel ${chapter.chapterNumber} ("${chapter.title}")`,
-  );
-  return chapter;
+function requireArray(value: unknown, field: string, context: string): void {
+  if (!Array.isArray(value)) {
+    throw new StoryValidationError(`${context}: "${field}" muss eine Liste sein.`);
+  }
+}
+
+export function validateStory(story: Story): void {
+  const context = `Story "${story.id}"`;
+  requireText(story.id, "id", context);
+  requireText(story.title, "title", context);
+  requireArray(story.chapters, "chapters", context);
+  if (story.chapters.length === 0) {
+    throw new StoryValidationError(`${context}: enthält keine Kapitel.`);
+  }
+  validateTables(story.baseTables ?? {}, context);
+}
+
+export function validateChapters(chapters: Chapter[]): void {
+  chapters.forEach((chapter, index) => {
+    const context = `Kapitel ${chapter.chapterNumber} ("${chapter.title}")`;
+    if (chapter.chapterNumber !== index + 1) {
+      throw new StoryValidationError(
+        `${context}: Kapitelnummern müssen lückenlos bei 1 beginnen, erwartet war ${index + 1}.`,
+      );
+    }
+    requireText(chapter.title, "title", context);
+    requireText(chapter.briefingMail?.from, "briefingMail.from", context);
+    requireText(chapter.briefingMail?.subject, "briefingMail.subject", context);
+    requireText(chapter.briefingMail?.body, "briefingMail.body", context);
+    requireText(chapter.solution?.value, "solution.value", context);
+    requireText(chapter.debrief, "debrief", context);
+    requireArray(chapter.evidence, "evidence", context);
+    requireArray(chapter.hints, "hints", context);
+    validateTables(chapter.additionalTables ?? {}, context);
+  });
 }
 
 export interface LoadedStory {
@@ -78,15 +94,19 @@ export interface LoadedStory {
 }
 
 /**
- * Lädt story.json und alle referenzierten Kapitel einer Story in einem
- * Rutsch, sortiert nach Kapitelnummer.
+ * Lädt story.json und alle Kapitel einer Story, sortiert nach Kapitelnummer,
+ * und prüft sie. Der Pfad ist relativ zur Vite-`base`, damit das Spiel auch
+ * unter einem Unterpfad läuft.
  */
 export async function loadFullStory(path: string): Promise<LoadedStory> {
-  const story = await loadStory(path);
+  const baseUrl = `${import.meta.env.BASE_URL}${path}`;
+  const story = await fetchJson<Story>(`${baseUrl}story.json`);
+  validateStory(story);
   const chapters = await Promise.all(
-    story.chapters.map((fileName) => loadChapter(path, fileName)),
+    story.chapters.map((fileName) => fetchJson<Chapter>(`${baseUrl}${fileName}`)),
   );
   chapters.sort((a, b) => a.chapterNumber - b.chapterNumber);
+  validateChapters(chapters);
   return { story, chapters };
 }
 

@@ -170,3 +170,8 @@
 .runButton:hover {
   background: linear-gradient(180deg, #7dc0fa 0%, #4886d6 55%, #3572c2 100%);
 }
+
+.runButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

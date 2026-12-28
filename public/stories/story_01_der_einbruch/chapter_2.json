@@ -36,7 +36,7 @@
         [4, 1, "2024-03-11 08:55:00", "Haupteingang"],
         [5, 6, "2024-03-11 08:40:00", "Haupteingang"],
         [6, 3, "2024-03-11 08:50:00", "Haupteingang"],
-        [7, 2, "2024-03-11 08:58:00", "Haupteingang"],
+        [7, 2, "2024-03-11 08:25:00", "Haupteingang"],
         [8, 5, "2024-03-11 08:35:00", "Haupteingang"],
         [9, 7, "2024-03-11 08:33:00", "Haupteingang"],
         [10, 8, "2024-03-11 08:47:00", "Haupteingang"],
@@ -80,5 +80,6 @@
     "type": "exact_match",
     "value": "Markus Schmidt"
   },
-  "hints": ["Die file_transfers-Zeile zur Tatzeit (03:16 Uhr) läuft über employee_id 1 - das ist nur das gekaperte Konto, nicht der Täter. Damit lässt sich der Fall allein nicht lösen.", "Schau in badge_logs nach: Wann hat Anna Müller laut Zutrittssystem das Gebäude überhaupt betreten? Passt das zur Login-Zeit 03:14 Uhr?", "Filtere badge_logs nach entrance = 'Serverraum' am 11.03.2024 - wer war zur Tatzeit tatsächlich physisch dort?"]
+  "hints": ["Die file_transfers-Zeile zur Tatzeit (03:16 Uhr) läuft über employee_id 1 - das ist nur das gekaperte Konto, nicht der Täter. Damit lässt sich der Fall allein nicht lösen.", "Schau in badge_logs nach: Wann hat Anna Müller laut Zutrittssystem das Gebäude überhaupt betreten? Passt das zur Login-Zeit 03:14 Uhr?", "Filtere badge_logs nach entrance = 'Serverraum' am 11.03.2024 - wer war zur Tatzeit tatsächlich physisch dort?"],
+  "debrief": "Markus Schmidt hat gestanden.\n\nEr betrat um 02:58 Uhr den Serverraum, meldete sich um 03:14 Uhr mit Annas gestohlenem Passwort an und schickte zwei Minuten später die Kundenliste nach draußen. Die Zieladresse hatte er so gewählt, dass sie nach Anna aussah. Um 03:20 Uhr scannte er seinen Badge erneut am Serverraum.\n\nEr wollte die Liste an einen Wettbewerber verkaufen und Anna die Schuld zuschieben. Sein eigener Badge hat ihn überführt. Anna Müller ist vollständig entlastet."
 }

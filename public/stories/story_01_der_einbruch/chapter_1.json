@@ -58,5 +58,6 @@
     "type": "exact_match",
     "value": "Anna Müller"
   },
-  "hints": ["Schau dir die server_logs Tabelle an und filtere nach der IP-Adresse aus dem Sicherheits-Alert.", "Achte auf den genauen Zeitstempel (11.03.2024, 03:14 Uhr) - es gibt mehr als einen Log-Eintrag mit dieser IP-Adresse.", "Verknüpfe server_logs.employee_id mit employees.id, um den Namen zur ID zu finden."]
+  "hints": ["Schau dir die server_logs Tabelle an und filtere nach der IP-Adresse aus dem Sicherheits-Alert.", "Achte auf den genauen Zeitstempel (11.03.2024, 03:14 Uhr) - es gibt mehr als einen Log-Eintrag mit dieser IP-Adresse.", "Verknüpfe server_logs.employee_id mit employees.id, um den Namen zur ID zu finden."],
+  "debrief": "Der Login um 03:14 Uhr lief über das Konto von Anna Müller. Damit ist klar, wessen Zugangsdaten benutzt wurden.\n\nOb Anna auch selbst am Rechner saß, ist eine andere Frage. Genau darum geht es im nächsten Kapitel."
 }

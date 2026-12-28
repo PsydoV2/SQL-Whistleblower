@@ -1,0 +1,60 @@
+{
+  "id": "story_02_die_geisterrechnung",
+  "title": "Die Geisterrechnung",
+  "author": "SQL-Whistleblower Team",
+  "chapters": [
+    "chapter_1.json",
+    "chapter_2.json",
+    "chapter_3.json"
+  ],
+  "baseTables": {
+    "employees": {
+      "columns": [
+        "id",
+        "name",
+        "department",
+        "position",
+        "hire_date"
+      ],
+      "rows": [
+        [1, "Claudia Berger", "Buchhaltung", "Sachbearbeiterin", "2016-04-01"],
+        [2, "Oliver Brandt", "Einkauf", "Einkäufer", "2019-08-15"],
+        [3, "Henrik Vogt", "Controlling", "Leiter Controlling", "2014-02-01"],
+        [4, "Petra Lang", "Personal", "Personalreferentin", "2018-05-14"],
+        [5, "Tim Seidel", "Buchhaltung", "Sachbearbeiter", "2021-10-01"],
+        [6, "Miriam Kaya", "Einkauf", "Leiterin Einkauf", "2015-01-12"],
+        [7, "Stefan Ullrich", "Lager", "Lagerleiter", "2012-06-18"],
+        [8, "Eva Lindner", "Buchhaltung", "Leiterin Buchhaltung", "2013-09-02"],
+        [9, "Rafael Costa", "IT", "Administrator", "2020-03-09"],
+        [10, "Hannah Böhm", "Vertrieb", "Key-Account-Managerin", "2017-11-20"],
+        [11, "Karsten Wulff", "Lager", "Staplerfahrer", "2022-02-07"],
+        [12, "Aylin Demir", "Einkauf", "Einkäuferin", "2020-07-01"],
+        [13, "Georg Pohl", "Geschäftsführung", "Geschäftsführer", "2009-01-01"],
+        [14, "Nele Jansen", "Vertrieb", "Vertriebsassistentin", "2023-04-17"]
+      ]
+    },
+    "vendors": {
+      "columns": [
+        "id",
+        "name",
+        "city",
+        "created_at",
+        "created_by"
+      ],
+      "rows": [
+        [1, "Hansen Reifenservice", "Kiel", "2015-03-10", 6],
+        [2, "Nordkraft Energie", "Hamburg", "2014-05-22", 6],
+        [3, "Büro Petersen", "Lübeck", "2019-11-04", 2],
+        [4, "Kranbau Ostsee", "Rostock", "2016-08-30", 6],
+        [5, "Diesel Kontor", "Bremen", "2020-01-15", 2],
+        [6, "Paletten Schröder", "Flensburg", "2020-09-08", 12],
+        [7, "Lang Catering", "Kiel", "2021-06-01", 12],
+        [8, "SauberMann Reinigung", "Kiel", "2018-02-19", 6],
+        [9, "Falkner Consulting", "Hamburg", "2023-12-18", 2],
+        [10, "IT-Haus Förde", "Kiel", "2021-03-25", 12],
+        [11, "Baltic Verpackung", "Wismar", "2024-05-27", 12],
+        [12, "Werkstatt Thomsen", "Neumünster", "2017-07-11", 6]
+      ]
+    }
+  }
+}

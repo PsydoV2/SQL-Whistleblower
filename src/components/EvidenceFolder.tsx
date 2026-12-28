@@ -36,7 +36,7 @@ function EvidenceFolder({
           {revealedHints === 0 ? (
             <p className={styles.hintsIntro}>
               Komm erst mal selbst weiter — bei Bedarf kannst du Hinweise
-              anfordern.
+              anfordern. Jeder Hinweis senkt die Bewertung.
             </p>
           ) : (
             <ul className={styles.hintsList}>

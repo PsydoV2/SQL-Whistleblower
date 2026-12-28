@@ -3,10 +3,18 @@
     {
       "id": "story_01_der_einbruch",
       "title": "Der Einbruch",
-      "description": "Ein anonymer Tipp führt zu einem Datenleck. Finde heraus, wer sich unbefugt Zugriff auf die Firmensysteme verschafft hat.",
+      "description": "Mitten in der Nacht meldet das Sicherheitssystem einen Login. Finde heraus, wer sich unbefugt Zugriff auf die Firmensysteme verschafft hat.",
       "difficulty": "leicht",
-      "estimatedMinutes": 45,
-      "path": "/stories/story_01_der_einbruch/"
+      "estimatedMinutes": 20,
+      "path": "stories/story_01_der_einbruch/"
+    },
+    {
+      "id": "story_02_die_geisterrechnung",
+      "title": "Die Geisterrechnung",
+      "description": "Bei einer Spedition verschwindet Geld, Rechnung für Rechnung. Folge der Spur vom Freigabestempel bis zum Konto.",
+      "difficulty": "mittel",
+      "estimatedMinutes": 35,
+      "path": "stories/story_02_die_geisterrechnung/"
     }
   ]
 }

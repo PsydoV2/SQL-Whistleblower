@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { loadStoryRegistry } from "../engine/storyLoader";
 import { getStoryProgress } from "../engine/progressStore";
+import { formatStars, MAX_STARS } from "../engine/verdict";
 import styles from "./MainMenu.module.css";
 
 interface MainMenuProps {
@@ -27,8 +28,19 @@ function MainMenu({ onSelectStory }: MainMenuProps) {
             >
               <div className={styles.cardHeader}>
                 <h2>{entry.title}</h2>
-                {progress?.completed ? (
-                  <span className={styles.badge}>Gelöst</span>
+                {progress?.completed && progress.runFinished ? (
+                  <span className={styles.badge}>
+                    Gelöst
+                    {progress.bestStars && (
+                      <span
+                        role="img"
+                        aria-label={`Bestwertung ${progress.bestStars} von ${MAX_STARS} Sternen`}
+                      >
+                        {" "}
+                        {formatStars(progress.bestStars)}
+                      </span>
+                    )}
+                  </span>
                 ) : progress ? (
                   <span className={styles.badge}>
                     Kapitel {progress.currentChapter}

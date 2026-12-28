@@ -9,6 +9,7 @@ export interface StoryRegistryEntry {
   description: string;
   difficulty: "leicht" | "mittel" | "schwer";
   estimatedMinutes: number;
+  /** Relativ zur Vite-`base`, ohne führenden und mit abschließendem Slash. */
   path: string;
 }
 
@@ -50,4 +51,6 @@ export interface Chapter {
   additionalTables: Record<string, TableData>;
   solution: ChapterSolution;
   hints: string[];
+  /** Auflösung, die nach der richtigen Verhaftung gezeigt wird. */
+  debrief: string;
 }

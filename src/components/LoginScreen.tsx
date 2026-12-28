@@ -11,17 +11,20 @@ interface LoginScreenProps {
 function LoginScreen({ storyTitle, onLogin, onCancel }: LoginScreenProps) {
   const [password, setPassword] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
+  const loginTimerRef = useRef<number | undefined>(undefined);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
+  useEffect(() => () => window.clearTimeout(loginTimerRef.current), []);
+
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (loggingIn) return;
     setLoggingIn(true);
-    window.setTimeout(onLogin, 650);
+    loginTimerRef.current = window.setTimeout(onLogin, 650);
   }
 
   return (
@@ -69,7 +72,7 @@ function LoginScreen({ storyTitle, onLogin, onCancel }: LoginScreenProps) {
       </div>
 
       {!loggingIn && (
-        <p className={styles.hint}>Passwort eingeben und Enter drücken</p>
+        <p className={styles.hint}>Enter drücken zum Anmelden, das Passwort ist beliebig</p>
       )}
 
       <div className={styles.footer}>Corp-Security · Ermittlungs-Terminal</div>

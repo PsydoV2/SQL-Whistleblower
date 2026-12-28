@@ -15,6 +15,7 @@ interface TaskbarProps {
   windows: TaskbarWindowEntry[];
   onWindowButtonClick: (key: string) => void;
   onExitToMenu: () => void;
+  onRestart: () => void;
   onPanic: () => void;
 }
 
@@ -33,9 +34,11 @@ function Taskbar({
   windows,
   onWindowButtonClick,
   onExitToMenu,
+  onRestart,
   onPanic,
 }: TaskbarProps) {
   const [startMenuOpen, setStartMenuOpen] = useState(false);
+  const [confirmRestart, setConfirmRestart] = useState(false);
   const now = useClock();
 
   const time = now.toLocaleTimeString("de-DE", {
@@ -67,6 +70,21 @@ function Taskbar({
               <button
                 className={styles.startMenuItem}
                 onClick={() => {
+                  if (!confirmRestart) {
+                    setConfirmRestart(true);
+                    return;
+                  }
+                  setStartMenuOpen(false);
+                  onRestart();
+                }}
+              >
+                {confirmRestart
+                  ? "Wirklich? Nochmal klicken zum Neustart"
+                  : "↺ Fall von vorn beginnen"}
+              </button>
+              <button
+                className={styles.startMenuItem}
+                onClick={() => {
                   setStartMenuOpen(false);
                   onExitToMenu();
                 }}
@@ -77,7 +95,10 @@ function Taskbar({
           )}
           <button
             className={styles.startButton}
-            onClick={() => setStartMenuOpen((open) => !open)}
+            onClick={() => {
+              setConfirmRestart(false);
+              setStartMenuOpen((open) => !open);
+            }}
           >
             Start
           </button>

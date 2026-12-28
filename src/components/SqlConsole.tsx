@@ -12,6 +12,8 @@ interface SqlConsoleProps {
   value: string;
   onChange: (value: string) => void;
   onRun: (sql: string) => void;
+  onReset: () => void;
+  running: boolean;
   history: string[];
   lastRun: SqlRunInfo | null;
   insertRef: MutableRefObject<((token: string) => void) | null>;
@@ -21,6 +23,8 @@ function SqlConsole({
   value,
   onChange,
   onRun,
+  onReset,
+  running,
   history,
   lastRun,
   insertRef,
@@ -33,7 +37,7 @@ function SqlConsole({
   const lineCount = useMemo(() => value.split("\n").length, [value]);
 
   function handleRun() {
-    if (value.trim().length === 0) {
+    if (running || value.trim().length === 0) {
       return;
     }
     onRun(value);
@@ -110,6 +114,13 @@ function SqlConsole({
         <div className={styles.toolbarRight}>
           <button
             className={styles.historyButton}
+            onClick={onReset}
+            title="Alle Änderungen an den Daten verwerfen"
+          >
+            DB zurücksetzen
+          </button>
+          <button
+            className={styles.historyButton}
             onClick={() => setHistoryOpen((open) => !open)}
             disabled={history.length === 0}
           >
@@ -149,6 +160,7 @@ function SqlConsole({
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
           onScroll={handleScroll}
+          aria-label="SQL-Abfrage"
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
@@ -157,7 +169,9 @@ function SqlConsole({
 
       <div className={styles.footer}>
         <span className={styles.status}>
-          {lastRun ? (
+          {running ? (
+            <span className={styles.hint}>Abfrage läuft…</span>
+          ) : lastRun ? (
             <span className={lastRun.ok ? styles.statusOk : styles.statusErr}>
               {lastRun.time} · {lastRun.summary}
             </span>
@@ -165,7 +179,11 @@ function SqlConsole({
             <span className={styles.hint}>Strg/Cmd + Enter zum Ausführen</span>
           )}
         </span>
-        <button className={styles.runButton} onClick={handleRun}>
+        <button
+          className={styles.runButton}
+          onClick={handleRun}
+          disabled={running}
+        >
           Ausführen
         </button>
       </div>

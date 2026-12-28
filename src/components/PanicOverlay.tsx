@@ -18,21 +18,24 @@ const DECOY_FAVICON =
       '<circle cx="8" cy="8" r="7" fill="#c7ccd1"/></svg>',
   );
 
-function setFavicon(href: string) {
-  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-  if (link) link.href = href;
+// Es gibt mehrere Icon-Links (ICO und SVG). Alle müssen getauscht werden, sonst
+// zeigt der Browser im Tab weiter das Spiel-Logo.
+function getFaviconLinks() {
+  return [...document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]')];
 }
 
 function PanicOverlay({ onDismiss }: PanicOverlayProps) {
   useEffect(() => {
     const previousTitle = document.title;
-    const previousFavicon =
-      document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.href ?? "";
+    const previousIcons = getFaviconLinks().map((link) => ({
+      link,
+      href: link.href,
+    }));
     document.title = DECOY_TITLE;
-    setFavicon(DECOY_FAVICON);
+    for (const { link } of previousIcons) link.href = DECOY_FAVICON;
     return () => {
       document.title = previousTitle;
-      if (previousFavicon) setFavicon(previousFavicon);
+      for (const { link, href } of previousIcons) link.href = href;
     };
   }, []);
 

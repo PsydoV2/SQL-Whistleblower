@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" alt="" width="72" />
+
 # SQL-Whistleblower
 
 A browser-based detective game where you solve crimes with real SQL queries. Read the case
@@ -39,6 +41,9 @@ npm run dev
 The build is a static site. To host it under a subpath, set the base:
 `npm run build -- --base=/my-path/`.
 
+Set the `SITE_URL` environment variable (for example `https://example.com`) when building, so
+link previews can find the preview image.
+
 ## Project structure
 
 | Path | Contents |
@@ -49,6 +54,7 @@ The build is a static site. To host it under a subpath, set the base:
 | `src/data/storyRegistry.json` | List of selectable cases |
 | `public/stories/` | Case data |
 | `tests/` | Vitest tests |
+| `brand/` | Logo variants and the source of the link preview image |
 
 Queries run in a web worker and are cancelled after 5 seconds, so a runaway join cannot freeze
 the page. Cancelling also resets the database. The results table shows the first 500 rows.

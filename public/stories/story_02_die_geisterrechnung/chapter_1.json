@@ -1,23 +1,23 @@
 {
   "chapterNumber": 1,
-  "title": "Knapp unter der Grenze",
+  "title": "Just Under the Limit",
   "briefingMail": {
-    "from": "revision@nordlicht-logistik.internal",
-    "subject": "Auffällige Freigaben im ersten Halbjahr",
-    "body": "Guten Tag,\n\nich leite die interne Revision der Nordlicht Logistik GmbH. Beim Halbjahresabschluss fehlt Geld, und keine einzelne Buchung erklärt es.\n\nBei uns darf eine Person Rechnungen unter 5.000 Euro allein freigeben. Ab 5.000 Euro braucht es eine zweite Unterschrift. Mein Verdacht: Jemand winkt auffällig viele Rechnungen durch, die knapp unter dieser Grenze liegen.\n\nBitte finden Sie heraus, wer die meisten Rechnungen zwischen 4.500 und 5.000 Euro freigegeben hat, und tragen Sie den Namen im Arrest-Tool ein.\n\n- Interne Revision"
+    "from": "audit@nordlicht-logistik.internal",
+    "subject": "Suspicious approvals in the first half of the year",
+    "body": "Hello,\n\nI head the internal audit team at Nordlicht Logistik GmbH. Our half-year accounts are short of money, and no single booking explains it.\n\nHere, one person may approve invoices below €5,000 alone. From €5,000 upwards a second signature is required. My suspicion: someone is waving through a striking number of invoices just below that limit.\n\nPlease find out who approved the most invoices between €4,500 and €5,000 and enter the name in the Arrest Tool.\n\n- Internal Audit"
   },
   "evidence": [
     {
       "id": "ev_01",
-      "title": "Freigaberichtlinie",
+      "title": "Approval policy",
       "type": "text",
-      "content": "Rechnungen unter 5.000 Euro: eine Freigabe genügt. Rechnungen ab 5.000 Euro: zusätzliche Unterschrift der Geschäftsführung. Die freigebende Person steht in invoices.approved_by."
+      "content": "Invoices below €5,000: one approval is enough. Invoices of €5,000 or more: additional signature by management. The approving person is stored in invoices.approved_by."
     },
     {
       "id": "ev_02",
-      "title": "Notiz der Revision",
+      "title": "Note from Internal Audit",
       "type": "text",
-      "content": "Die reine Menge sagt wenig aus: Wer Kleinbeträge bearbeitet, gibt naturgemäß viele Rechnungen frei. Auch eine hohe Gesamtsumme ist normal, wenn jemand für Großaufträge zuständig ist. Entscheidend ist die Häufung knapp unter der Grenze."
+      "content": "Volume alone says little: anyone who handles small amounts naturally approves many invoices. A high total is also normal for someone in charge of large orders. What matters is the cluster just below the limit."
     }
   ],
   "additionalTables": {
@@ -126,9 +126,9 @@
     "value": "Claudia Berger"
   },
   "hints": [
-    "Grenze zuerst die Rechnungen ein: WHERE amount >= 4500 AND amount < 5000.",
-    "Mit GROUP BY approved_by und COUNT(*) zählst du die Treffer pro Person.",
-    "Sortiere mit ORDER BY COUNT(*) DESC und verknüpfe approved_by mit employees.id, um den Namen zu sehen."
+    "Narrow down the invoices first: WHERE amount >= 4500 AND amount < 5000.",
+    "Use GROUP BY approved_by and COUNT(*) to count the matches per person.",
+    "Sort with ORDER BY COUNT(*) DESC and join approved_by with employees.id to see the name."
   ],
-  "debrief": "Claudia Berger hat 14 Rechnungen knapp unter der Grenze freigegeben, doppelt so viele wie alle anderen zusammen.\n\nSie fällt aus allen Wolken: Die Rechnungen hätten sachlich geprüft ausgesehen, der Lieferant sei ordentlich im System angelegt gewesen. Hat sie betrogen, oder wurde sie benutzt?"
+  "debrief": "Claudia Berger approved 14 invoices just below the limit, twice as many as everyone else combined.\n\nShe is stunned: the invoices had looked correct, and the vendor was properly registered in the system. Did she commit fraud, or was she used?"
 }

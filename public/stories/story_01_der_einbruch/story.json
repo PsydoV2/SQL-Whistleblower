@@ -1,6 +1,6 @@
 {
   "id": "story_01_der_einbruch",
-  "title": "Der Einbruch",
+  "title": "The Break-In",
   "author": "SQL-Whistleblower Team",
   "chapters": ["chapter_1.json", "chapter_2.json"],
   "baseTables": {

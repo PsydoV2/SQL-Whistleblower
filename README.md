@@ -1,80 +1,106 @@
 # SQL-Whistleblower
 
-Ein browserbasiertes Detektiv-Spiel, in dem Spieler Kriminalfälle mit echten SQL-Abfragen
-lösen. Reines Frontend (Vite + React + TypeScript), SQL läuft komplett im Browser via
-[sql.js](https://github.com/sql-js/sql.js) (SQLite/WASM). Kein Server, keine Datenbank,
-keine Authentifizierung.
+A browser-based detective game where you solve crimes with real SQL queries. Read the case
+file, question the database, arrest the right person.
 
-## Entwicklung
+![The game desktop with a briefing mail and the SQL console](docs/screenshot.png)
+
+- **Real SQL:** SQLite runs in your browser via [sql.js](https://github.com/sql-js/sql.js)
+  (WebAssembly). No server, no account.
+- **Helpful console:** syntax highlighting, query history, plain-language explanations for
+  common errors, and a reset button if you drop a table.
+- **Star rating:** wrongful arrests and hints cost you stars.
+- **Saved progress:** chapter, editor content and history stay in your browser.
+
+## Cases
+
+| Case | Difficulty | Time | Practises |
+|---|---|---|---|
+| The Break-In | easy | ~20 min | `WHERE`, `JOIN` |
+| The Ghost Invoice | medium | ~35 min | `GROUP BY`, subqueries, multi-step joins |
+
+## Getting started
+
+Requires a current Node.js version (CI uses Node 24).
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run oxlint |
+| `npm test` | Run the tests |
 
-```bash
-npm run build
-```
+The build is a static site. To host it under a subpath, set the base:
+`npm run build -- --base=/my-path/`.
 
-## Tests
+## Project structure
 
-```bash
-npm run lint
-npm test
-```
+| Path | Contents |
+|---|---|
+| `src/components/` | User interface (React, CSS Modules) |
+| `src/engine/` | SQL engine, story loader, saved progress, rating |
+| `src/hooks/` | Window management and database access |
+| `src/data/storyRegistry.json` | List of selectable cases |
+| `public/stories/` | Case data |
+| `tests/` | Vitest tests |
 
-`tests/stories.test.ts` prüft jede registrierte Story und löst jedes Kapitel mit einer
-Musterabfrage. Lint, Tests und Build laufen auch in GitHub Actions.
+Queries run in a web worker and are cancelled after 5 seconds, so a runaway join cannot freeze
+the page. Cancelling also resets the database. The results table shows the first 500 rows.
 
-## Aufbau
+## Adding a case
 
-- `src/engine/`: SQL-Engine (läuft im Web Worker, Abbruch nach 5 Sekunden), Story-Loader,
-  Spielstand (localStorage) und Bewertung
-- `src/hooks/`: Fensterverwaltung und Anbindung der Datenbank
-- `src/components/`: Oberfläche
-- `public/stories/`: Falldaten
-
-## Stories hinzufügen
-
-1. Ordner `public/stories/<story_id>/` mit `story.json` und `chapter_*.json` anlegen.
-2. Story in `src/data/storyRegistry.json` eintragen. `path` ist relativ, z. B.
+1. Create `public/stories/<story_id>/` with a `story.json` and one JSON file per chapter.
+2. Add the case to `src/data/storyRegistry.json`. `path` is relative, for example
    `stories/<story_id>/`.
-3. Für jedes Kapitel eine Musterlösung in `tests/stories.test.ts` ergänzen.
+3. Add a sample solution for each chapter to `tests/stories.test.ts`. The test checks that the
+   query returns exactly the person you are looking for.
 
 **`story.json`**
 
-| Feld | Bedeutung |
+| Field | Meaning |
 |---|---|
-| `id`, `title` | wie in der Registry |
-| `author` | Autor der Story |
-| `chapters` | Dateinamen der Kapitel |
-| `baseTables` | Tabellen, die von Anfang an da sind |
+| `id`, `title` | Must match the registry |
+| `author` | Author of the case |
+| `chapters` | Chapter file names |
+| `baseTables` | Tables available from the start |
 
 **`chapter_*.json`**
 
-| Feld | Bedeutung |
+| Field | Meaning |
 |---|---|
-| `chapterNumber` | lückenlos ab 1 |
-| `title` | Kapiteltitel |
+| `chapterNumber` | Starts at 1, no gaps |
+| `title` | Chapter title |
 | `briefingMail` | `from`, `subject`, `body` |
-| `evidence` | Liste aus `id`, `title`, `type` (`text` oder `image`), `content` |
-| `additionalTables` | Tabellen, die ab diesem Kapitel dazukommen |
-| `solution` | `{ "type": "exact_match", "value": "Voller Name" }`; Groß-/Kleinschreibung und ä/ae sind egal |
-| `hints` | Hinweise, vom vagen zum konkreten |
-| `debrief` | Auflösung nach der richtigen Verhaftung |
+| `evidence` | List of `id`, `title`, `type` (`text` or `image`), `content` |
+| `additionalTables` | Tables added from this chapter on |
+| `solution` | `{ "type": "exact_match", "value": "Full Name" }` |
+| `hints` | Hints, from vague to specific |
+| `debrief` | Explanation shown after the correct arrest |
 
-Tabellen haben die Form `{ "columns": [...], "rows": [[...], ...] }`. Die Spaltentypen
-leitet das Spiel aus den Werten ab. Die genauen Typen stehen in `src/types/story.types.ts`.
+Tables look like `{ "columns": [...], "rows": [[...], ...] }`. Column types are inferred from the
+values. The full types are in `src/types/story.types.ts`.
 
-## Bewertung
+Names are compared without regard to case, and `ü` matches `ue`.
 
-Pro Fall gibt es bis zu drei Sterne. Eine Fehlverhaftung zählt zwei Strafpunkte, ein Hinweis
-einen: bis 1 Punkt drei Sterne, bis 4 Punkte zwei, darüber einer. Namen, die in keiner Tabelle
-vorkommen, gelten als Tippfehler und kosten nichts.
+## Rating
 
-## Porträts
+A wrongful arrest costs two penalty points, a hint costs one.
 
-Die Porträts zeichnet [DiceBear](https://www.dicebear.com/) lokal im Browser aus dem Namen der
-Person, ohne Anfrage an einen Server. Stil: „Notionists“ von Zoish (CC0 1.0).
+| Penalty points | Stars |
+|---|---|
+| 0–1 | ★★★ |
+| 2–4 | ★★☆ |
+| 5 or more | ★☆☆ |
+
+A name that appears in no table counts as a typo and costs nothing.
+
+## Credits
+
+Portraits are drawn locally by [DiceBear](https://www.dicebear.com/) in the "Notionists" style by
+Zoish (CC0 1.0).

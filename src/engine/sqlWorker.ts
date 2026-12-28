@@ -11,7 +11,7 @@ async function handle(request: SqlRequest): Promise<QueryOutcome | null> {
     return null;
   }
   if (!db) {
-    throw new Error("Datenbank ist nicht geladen.");
+    throw new Error("The database is not loaded.");
   }
   const start = performance.now();
   const results = runQuery(db, request.sql);

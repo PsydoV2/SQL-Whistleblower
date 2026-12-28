@@ -7,7 +7,7 @@ export interface StoryRegistryEntry {
   id: string;
   title: string;
   description: string;
-  difficulty: "leicht" | "mittel" | "schwer";
+  difficulty: "easy" | "medium" | "hard";
   estimatedMinutes: number;
   /** Relativ zur Vite-`base`, ohne führenden und mit abschließendem Slash. */
   path: string;

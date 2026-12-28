@@ -25,8 +25,8 @@ function ResultsPane({ results, error }: ResultsPaneProps) {
     return (
       <div className={styles.pane}>
         <p className={styles.placeholder}>
-          Hier erscheint das Ergebnis deiner Abfrage. Welche Tabellen es gibt,
-          siehst du im Fenster „Tabellen“.
+          Your query results will appear here. Open the “Tables” window to see
+          which tables exist.
         </p>
       </div>
     );
@@ -36,7 +36,7 @@ function ResultsPane({ results, error }: ResultsPaneProps) {
     return (
       <div className={styles.pane}>
         <p className={styles.emptyResult}>
-          Query erfolgreich, aber keine Ergebniszeilen.
+          Query succeeded and returned no result set.
         </p>
       </div>
     );
@@ -66,10 +66,10 @@ function ResultsPane({ results, error }: ResultsPaneProps) {
             </tbody>
           </table>
           <div className={styles.rowCount}>
-            {result.countCapped && "über "}
-            {result.totalRows.toLocaleString("de-DE")} Zeile(n)
+            {result.countCapped && "over "}
+            {result.totalRows.toLocaleString("en-GB")} {result.totalRows === 1 ? "row" : "rows"}
             {result.totalRows > result.rows.length &&
-              `, angezeigt werden die ersten ${result.rows.length}`}
+              `, showing the first ${result.rows.length}`}
           </div>
         </div>
       ))}

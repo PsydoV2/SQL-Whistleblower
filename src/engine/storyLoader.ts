@@ -18,7 +18,7 @@ export function loadStoryRegistry(): StoryRegistry {
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`Konnte "${url}" nicht laden (Status ${response.status}).`);
+    throw new Error(`Could not load "${url}" (status ${response.status}).`);
   }
   return (await response.json()) as T;
 }
@@ -32,13 +32,13 @@ function validateTables(
     const uniqueColumns = new Set(table.columns);
     if (uniqueColumns.size !== columnCount) {
       throw new StoryValidationError(
-        `${context}: Tabelle "${tableName}" enthält doppelte Spaltennamen.`,
+        `${context}: table "${tableName}" has duplicate column names.`,
       );
     }
     table.rows.forEach((row, rowIndex) => {
       if (row.length !== columnCount) {
         throw new StoryValidationError(
-          `${context}: Tabelle "${tableName}", Zeile ${rowIndex + 1} hat ${row.length} Werte, erwartet ${columnCount}.`,
+          `${context}: table "${tableName}", row ${rowIndex + 1} has ${row.length} values, expected ${columnCount}.`,
         );
       }
     });
@@ -47,13 +47,13 @@ function validateTables(
 
 function requireText(value: unknown, field: string, context: string): void {
   if (typeof value !== "string" || value.trim().length === 0) {
-    throw new StoryValidationError(`${context}: "${field}" fehlt oder ist leer.`);
+    throw new StoryValidationError(`${context}: "${field}" is missing or empty.`);
   }
 }
 
 function requireArray(value: unknown, field: string, context: string): void {
   if (!Array.isArray(value)) {
-    throw new StoryValidationError(`${context}: "${field}" muss eine Liste sein.`);
+    throw new StoryValidationError(`${context}: "${field}" must be a list.`);
   }
 }
 
@@ -63,17 +63,17 @@ export function validateStory(story: Story): void {
   requireText(story.title, "title", context);
   requireArray(story.chapters, "chapters", context);
   if (story.chapters.length === 0) {
-    throw new StoryValidationError(`${context}: enthält keine Kapitel.`);
+    throw new StoryValidationError(`${context}: has no chapters.`);
   }
   validateTables(story.baseTables ?? {}, context);
 }
 
 export function validateChapters(chapters: Chapter[]): void {
   chapters.forEach((chapter, index) => {
-    const context = `Kapitel ${chapter.chapterNumber} ("${chapter.title}")`;
+    const context = `Chapter ${chapter.chapterNumber} ("${chapter.title}")`;
     if (chapter.chapterNumber !== index + 1) {
       throw new StoryValidationError(
-        `${context}: Kapitelnummern müssen lückenlos bei 1 beginnen, erwartet war ${index + 1}.`,
+        `${context}: chapter numbers must start at 1 without gaps, expected ${index + 1}.`,
       );
     }
     requireText(chapter.title, "title", context);

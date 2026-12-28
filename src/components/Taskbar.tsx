@@ -42,11 +42,11 @@ function Taskbar({
   const [confirmRestart, setConfirmRestart] = useState(false);
   const now = useClock();
 
-  const time = now.toLocaleTimeString("de-DE", {
+  const time = now.toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
   });
-  const date = now.toLocaleDateString("de-DE", {
+  const date = now.toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -80,8 +80,8 @@ function Taskbar({
                 }}
               >
                 {confirmRestart
-                  ? "Wirklich? Nochmal klicken zum Neustart"
-                  : "↺ Fall von vorn beginnen"}
+                  ? "Are you sure? Click again to restart"
+                  : "↺ Restart case"}
               </button>
               <button
                 className={styles.startMenuItem}
@@ -90,7 +90,7 @@ function Taskbar({
                   onExitToMenu();
                 }}
               >
-                ← Zurück zum Hauptmenü
+                ← Back to main menu
               </button>
             </div>
           )}
@@ -125,11 +125,11 @@ function Taskbar({
             type="button"
             className={styles.panicButton}
             onClick={onPanic}
-            title="Panik: Ansicht sofort verbergen (Esc)"
-            aria-label="Panik: Ansicht sofort verbergen"
+            title="Panic: hide the screen immediately (Esc)"
+            aria-label="Panic: hide the screen immediately"
           >
             <span aria-hidden="true">⏻</span>
-            <span className={styles.panicLabel}>Panik</span>
+            <span className={styles.panicLabel}>Panic</span>
           </button>
           <span className={styles.trayChapter}>{chapterLabel}</span>
           <div className={styles.clock}>

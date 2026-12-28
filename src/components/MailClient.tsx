@@ -13,7 +13,7 @@ function MailClient({ mail }: MailClientProps) {
         <Avatar name={mail.from} size={48} />
         <div className={styles.headerText}>
           <div>
-            <span>Von:</span>
+            <span>From:</span>
             {mail.from}
           </div>
           <div className={styles.subject}>{mail.subject}</div>

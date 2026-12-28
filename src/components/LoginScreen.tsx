@@ -31,22 +31,22 @@ function LoginScreen({ storyTitle, onLogin, onCancel }: LoginScreenProps) {
   return (
     <div className={styles.screen}>
       <button className={styles.cancel} onClick={onCancel}>
-        ← Abbrechen
+        ← Cancel
       </button>
 
       <div className={styles.caseBanner}>
-        <span className={styles.caseLabel}>Falldatei</span>
+        <span className={styles.caseLabel}>Case file</span>
         <span className={styles.caseTitle}>{storyTitle}</span>
       </div>
 
       <div className={styles.tile}>
-        <Avatar name="Ermittler" size={120} />
-        <div className={styles.userName}>Ermittler</div>
+        <Avatar name="Detective" size={120} />
+        <div className={styles.userName}>Detective</div>
 
         {loggingIn ? (
           <div className={styles.welcome}>
             <div className={styles.spinner} aria-hidden="true" />
-            <span>Willkommen…</span>
+            <span>Welcome…</span>
           </div>
         ) : (
           <form className={styles.loginForm} onSubmit={handleSubmit}>
@@ -56,13 +56,13 @@ function LoginScreen({ storyTitle, onLogin, onCancel }: LoginScreenProps) {
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Passwort"
-              aria-label="Passwort"
+              placeholder="Password"
+              aria-label="Password"
             />
             <button
               className={styles.loginButton}
               type="submit"
-              aria-label="Anmelden"
+              aria-label="Log in"
             >
               →
             </button>
@@ -71,10 +71,10 @@ function LoginScreen({ storyTitle, onLogin, onCancel }: LoginScreenProps) {
       </div>
 
       {!loggingIn && (
-        <p className={styles.hint}>Enter drücken zum Anmelden, das Passwort ist beliebig</p>
+        <p className={styles.hint}>Press Enter to log in, any password works</p>
       )}
 
-      <div className={styles.footer}>Corp-Security · Ermittlungs-Terminal</div>
+      <div className={styles.footer}>Corp-Security · Investigation Terminal</div>
     </div>
   );
 }

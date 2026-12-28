@@ -32,11 +32,11 @@ function EvidenceFolder({
       ))}
       {hints.length > 0 && (
         <div className={styles.hints}>
-          <div className={styles.hintsTitle}>Hinweise</div>
+          <div className={styles.hintsTitle}>Hints</div>
           {revealedHints === 0 ? (
             <p className={styles.hintsIntro}>
-              Komm erst mal selbst weiter — bei Bedarf kannst du Hinweise
-              anfordern. Jeder Hinweis senkt die Bewertung.
+              Try it on your own first. You can ask for hints if you get stuck,
+              but each one lowers your rating.
             </p>
           ) : (
             <ul className={styles.hintsList}>
@@ -47,7 +47,7 @@ function EvidenceFolder({
           )}
           {remaining > 0 && (
             <button className={styles.hintButton} onClick={onRevealHint}>
-              Hinweis anfordern ({remaining} verbleibend)
+              Get a hint ({remaining} left)
             </button>
           )}
         </div>

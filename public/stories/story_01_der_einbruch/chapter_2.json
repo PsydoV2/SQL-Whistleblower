@@ -1,76 +1,76 @@
 {
   "chapterNumber": 2,
-  "title": "Die Spur führt weiter",
+  "title": "The Trail Leads On",
   "briefingMail": {
-    "from": "ermittlungsleiter@corp-security.internal",
-    "subject": "Re: Neuer Fall - neue Entwicklung",
-    "body": "Guten Tag,\n\ngute Arbeit soweit. Es gibt aber ein Problem: Anna Müller bestreitet, in der fraglichen Nacht überhaupt im Gebäude gewesen zu sein. Sie sagt, ihr Passwort müsse gestohlen worden sein.\n\nWir haben Zugriff auf das Zutrittskontrollsystem (badge_logs) und das Data-Loss-Prevention-System (file_transfers) bekommen. Wichtig: Wer auch immer sich mit Annas gestohlenen Zugangsdaten eingeloggt hat, taucht in allen System-Logs als 'Anna Müller' auf - das System kennt ja nur das benutzte Konto, nicht die Person davor. Das Zutrittskontrollsystem am Serverraum protokolliert aber physische Badge-Scans, die sich nicht fälschen lassen.\n\nPrüfen Sie, ob Anna Müllers Aussage stimmt - und wenn ja, wer tatsächlich physisch vor Ort war.\n\n- Ermittlungsleiter, Corp-Security"
+    "from": "lead.investigator@corp-security.internal",
+    "subject": "Re: New case - new development",
+    "body": "Hello,\n\ngood work so far. But there is a problem: Anna Müller denies having been in the building at all that night. She says her password must have been stolen.\n\nWe now have access to the access control system (badge_logs) and the data loss prevention system (file_transfers). Important: whoever logged in with Anna's stolen credentials shows up as 'Anna Müller' in every system log, because the system only knows the account that was used, not the person behind it. The access control system at the server room, however, records physical badge scans, and those cannot be faked.\n\nCheck whether Anna Müller's statement is true and, if so, who was physically there.\n\n- Lead Investigator, Corp-Security"
   },
   "evidence": [
     {
       "id": "ev_03",
-      "title": "Aussage Anna Müller",
+      "title": "Statement by Anna Müller",
       "type": "text",
-      "content": "\"Ich war die ganze Nacht zuhause und habe erst am Morgen das Gebäude betreten. Mein Zugang muss missbraucht worden sein.\""
+      "content": "\"I was at home all night and only entered the building in the morning. Someone must have misused my account.\""
     },
     {
       "id": "ev_04",
-      "title": "DLP-Alarm",
+      "title": "DLP alert",
       "type": "text",
-      "content": "Das Data-Loss-Prevention-System meldete kurz nach dem Login (03:14 Uhr) einen Dateitransfer an eine externe, unternehmensfremde E-Mail-Adresse. Der Transfer lief über das Konto, mit dem auch der Login erfolgte. Siehe Tabelle file_transfers."
+      "content": "Shortly after the login (03:14), the data loss prevention system reported a file transfer to an external email address outside the company. The transfer used the same account as the login. See the file_transfers table."
     },
     {
       "id": "ev_05",
-      "title": "Hinweis der Facility-Abteilung",
+      "title": "Note from Facilities",
       "type": "text",
-      "content": "Der Serverraum ist zusätzlich zum Hauptgebäude mit einem eigenen Badge-Leser gesichert. Jeder Zutritt wird mit Mitarbeiter-ID, Uhrzeit und Datum protokolliert - unabhängig davon, welches Benutzerkonto am Rechner benutzt wird."
+      "content": "In addition to the main building, the server room is secured with its own badge reader. Every entry is recorded with employee ID, time and date, no matter which user account is used on the computer."
     }
   ],
   "additionalTables": {
     "badge_logs": {
       "columns": ["id", "employee_id", "scan_time", "entrance"],
       "rows": [
-        [1, 4, "2024-03-11 02:58:00", "Serverraum"],
-        [2, 4, "2024-03-11 03:05:00", "Serverraum"],
-        [3, 4, "2024-03-11 03:20:00", "Serverraum"],
-        [4, 1, "2024-03-11 08:55:00", "Haupteingang"],
-        [5, 6, "2024-03-11 08:40:00", "Haupteingang"],
-        [6, 3, "2024-03-11 08:50:00", "Haupteingang"],
-        [7, 2, "2024-03-11 08:25:00", "Haupteingang"],
-        [8, 5, "2024-03-11 08:35:00", "Haupteingang"],
-        [9, 7, "2024-03-11 08:33:00", "Haupteingang"],
-        [10, 8, "2024-03-11 08:47:00", "Haupteingang"],
-        [11, 9, "2024-03-11 09:02:00", "Haupteingang"],
-        [12, 10, "2024-03-11 08:29:00", "Haupteingang"],
-        [13, 11, "2024-03-11 09:15:00", "Haupteingang"],
-        [14, 12, "2024-03-11 08:52:00", "Haupteingang"],
-        [15, 13, "2024-03-11 09:20:00", "Haupteingang"],
-        [16, 14, "2024-03-11 08:41:00", "Haupteingang"],
-        [17, 1, "2024-03-11 17:50:00", "Haupteingang"],
-        [18, 1, "2024-03-10 08:45:00", "Haupteingang"],
-        [19, 3, "2024-03-10 08:48:00", "Haupteingang"],
-        [20, 2, "2024-03-08 09:10:00", "Haupteingang"],
-        [21, 4, "2024-03-11 10:05:00", "Serverraum"],
-        [22, 6, "2024-03-11 11:30:00", "Serverraum"],
-        [23, 10, "2024-03-08 13:15:00", "Serverraum"],
-        [24, 4, "2024-03-10 15:40:00", "Serverraum"],
-        [25, 6, "2024-03-09 14:00:00", "Serverraum"]
+        [1, 4, "2024-03-11 02:58:00", "Server room"],
+        [2, 4, "2024-03-11 03:05:00", "Server room"],
+        [3, 4, "2024-03-11 03:20:00", "Server room"],
+        [4, 1, "2024-03-11 08:55:00", "Main entrance"],
+        [5, 6, "2024-03-11 08:40:00", "Main entrance"],
+        [6, 3, "2024-03-11 08:50:00", "Main entrance"],
+        [7, 2, "2024-03-11 08:25:00", "Main entrance"],
+        [8, 5, "2024-03-11 08:35:00", "Main entrance"],
+        [9, 7, "2024-03-11 08:33:00", "Main entrance"],
+        [10, 8, "2024-03-11 08:47:00", "Main entrance"],
+        [11, 9, "2024-03-11 09:02:00", "Main entrance"],
+        [12, 10, "2024-03-11 08:29:00", "Main entrance"],
+        [13, 11, "2024-03-11 09:15:00", "Main entrance"],
+        [14, 12, "2024-03-11 08:52:00", "Main entrance"],
+        [15, 13, "2024-03-11 09:20:00", "Main entrance"],
+        [16, 14, "2024-03-11 08:41:00", "Main entrance"],
+        [17, 1, "2024-03-11 17:50:00", "Main entrance"],
+        [18, 1, "2024-03-10 08:45:00", "Main entrance"],
+        [19, 3, "2024-03-10 08:48:00", "Main entrance"],
+        [20, 2, "2024-03-08 09:10:00", "Main entrance"],
+        [21, 4, "2024-03-11 10:05:00", "Server room"],
+        [22, 6, "2024-03-11 11:30:00", "Server room"],
+        [23, 10, "2024-03-08 13:15:00", "Server room"],
+        [24, 4, "2024-03-10 15:40:00", "Server room"],
+        [25, 6, "2024-03-09 14:00:00", "Server room"]
       ]
     },
     "file_transfers": {
       "columns": ["id", "employee_id", "file_name", "destination_email", "transfer_time"],
       "rows": [
-        [1, 1, "kundenliste_2024.csv", "a.mueller.backup@mailbox-extern.com", "2024-03-11 03:16:00"],
-        [2, 2, "rechnung_maerz.pdf", "j.weber@partner-firma.com", "2024-03-11 10:15:00"],
-        [3, 5, "angebot_kunde.docx", "l.fischer@partner-firma.com", "2024-03-11 11:02:00"],
-        [4, 3, "bewerbung_scan.pdf", "s.wagner@hr-external.com", "2024-03-10 09:20:00"],
-        [5, 1, "wochenbericht.xlsx", "a.mueller@corp.com", "2024-03-08 16:40:00"],
-        [6, 4, "projektplan.pptx", "m.schmidt@corp.com", "2024-03-11 09:30:00"],
-        [7, 7, "kampagne_q1.pdf", "j.hoffmann@corp.com", "2024-03-11 13:12:00"],
+        [1, 1, "customer_list_2024.csv", "a.mueller.backup@mailbox-extern.com", "2024-03-11 03:16:00"],
+        [2, 2, "invoice_march.pdf", "j.weber@partner-firma.com", "2024-03-11 10:15:00"],
+        [3, 5, "customer_quote.docx", "l.fischer@partner-firma.com", "2024-03-11 11:02:00"],
+        [4, 3, "application_scan.pdf", "s.wagner@hr-external.com", "2024-03-10 09:20:00"],
+        [5, 1, "weekly_report.xlsx", "a.mueller@corp.com", "2024-03-08 16:40:00"],
+        [6, 4, "project_plan.pptx", "m.schmidt@corp.com", "2024-03-11 09:30:00"],
+        [7, 7, "campaign_q1.pdf", "j.hoffmann@corp.com", "2024-03-11 13:12:00"],
         [8, 8, "budget_2024.xlsx", "f.braun@corp.com", "2024-03-11 14:05:00"],
         [9, 10, "backup_config.txt", "d.krueger@corp.com", "2024-03-11 10:48:00"],
-        [10, 6, "wartungsplan.docx", "t.becker@corp.com", "2024-03-11 15:20:00"],
-        [11, 11, "kundenanfrage.pdf", "s.wolf@corp.com", "2024-03-11 16:01:00"],
+        [10, 6, "maintenance_plan.docx", "t.becker@corp.com", "2024-03-11 15:20:00"],
+        [11, 11, "customer_inquiry.pdf", "s.wolf@corp.com", "2024-03-11 16:01:00"],
         [12, 9, "onboarding.pdf", "n.schulz@corp.com", "2024-03-10 11:30:00"],
         [13, 12, "ticket_export.csv", "m.koch@corp.com", "2024-03-11 12:44:00"]
       ]
@@ -80,6 +80,6 @@
     "type": "exact_match",
     "value": "Markus Schmidt"
   },
-  "hints": ["Die file_transfers-Zeile zur Tatzeit (03:16 Uhr) läuft über employee_id 1 - das ist nur das gekaperte Konto, nicht der Täter. Damit lässt sich der Fall allein nicht lösen.", "Schau in badge_logs nach: Wann hat Anna Müller laut Zutrittssystem das Gebäude überhaupt betreten? Passt das zur Login-Zeit 03:14 Uhr?", "Filtere badge_logs nach entrance = 'Serverraum' am 11.03.2024 - wer war zur Tatzeit tatsächlich physisch dort?"],
-  "debrief": "Markus Schmidt hat gestanden.\n\nEr betrat um 02:58 Uhr den Serverraum, meldete sich um 03:14 Uhr mit Annas gestohlenem Passwort an und schickte zwei Minuten später die Kundenliste nach draußen. Die Zieladresse hatte er so gewählt, dass sie nach Anna aussah. Um 03:20 Uhr scannte er seinen Badge erneut am Serverraum.\n\nEr wollte die Liste an einen Wettbewerber verkaufen und Anna die Schuld zuschieben. Sein eigener Badge hat ihn überführt. Anna Müller ist vollständig entlastet."
+  "hints": ["The file_transfers row at the time of the crime (03:16) belongs to employee_id 1. That is only the hijacked account, not the culprit. It is not enough to solve the case.", "Check badge_logs: when did Anna Müller first enter the building according to the access system? Does that fit the login at 03:14?", "Filter badge_logs by entrance = 'Server room' on 2024-03-11. Who was physically there at the time of the crime?"],
+  "debrief": "Markus Schmidt has confessed.\n\nHe entered the server room at 02:58, logged in at 03:14 with Anna's stolen password and sent the customer list out two minutes later. He had picked the destination address to look like Anna's. At 03:20 he scanned his badge at the server room again.\n\nHe wanted to sell the list to a competitor and pin the blame on Anna. His own badge gave him away. Anna Müller is fully cleared."
 }

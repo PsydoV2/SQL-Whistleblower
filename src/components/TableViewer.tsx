@@ -19,7 +19,7 @@ function TableViewer({ tables, onInsert }: TableViewerProps) {
   return (
     <div className={styles.viewer}>
       <div className={styles.tableList}>
-        <div className={styles.listLabel}>Tabellen</div>
+        <div className={styles.listLabel}>Tables</div>
         {tableNames.map((name) => (
           <div key={name} className={styles.tableRow}>
             <button
@@ -33,8 +33,8 @@ function TableViewer({ tables, onInsert }: TableViewerProps) {
             <button
               className={styles.insertButton}
               onClick={() => onInsert(name)}
-              title={`"${name}" in SQL-Konsole einfügen`}
-              aria-label={`${name} in SQL-Konsole einfügen`}
+              title={`Insert "${name}" into the SQL console`}
+              aria-label={`Insert ${name} into the SQL console`}
             >
               +
             </button>
@@ -47,15 +47,15 @@ function TableViewer({ tables, onInsert }: TableViewerProps) {
             <div className={styles.schemaHeader}>
               <span className={styles.schemaName}>{selected}</span>
               <span className={styles.schemaMeta}>
-                {activeTable.columns.length} Spalten · {activeTable.rows.length}{" "}
-                Zeilen
+                {activeTable.columns.length} columns · {activeTable.rows.length}{" "}
+                rows
               </span>
             </div>
             <table className={styles.table}>
               <thead>
                 <tr>
-                  <th>Spalte</th>
-                  <th>Typ</th>
+                  <th>Column</th>
+                  <th>Type</th>
                 </tr>
               </thead>
               <tbody>
@@ -65,7 +65,7 @@ function TableViewer({ tables, onInsert }: TableViewerProps) {
                       <button
                         className={styles.columnButton}
                         onClick={() => onInsert(col)}
-                        title={`"${col}" in SQL-Konsole einfügen`}
+                        title={`Insert "${col}" into the SQL console`}
                       >
                         {col}
                       </button>
@@ -78,8 +78,8 @@ function TableViewer({ tables, onInsert }: TableViewerProps) {
               </tbody>
             </table>
             <p className={styles.schemaHint}>
-              Nur das Schema ist sichtbar. Nutze die SQL-Konsole, um die Daten
-              abzufragen – z.&nbsp;B.{" "}
+              Only the schema is shown here. Use the SQL console to query the
+              data, e.g.{" "}
               <code className={styles.schemaCode}>SELECT * FROM {selected};</code>
             </p>
           </div>

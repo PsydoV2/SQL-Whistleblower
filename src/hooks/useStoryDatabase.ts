@@ -22,7 +22,7 @@ export function useStoryDatabase(tables: Record<string, TableData> | null) {
   const run = useCallback((sql: string): Promise<QueryOutcome> => {
     return (
       clientRef.current?.run(sql) ??
-      Promise.reject(new Error("Datenbank wird noch geladen."))
+      Promise.reject(new Error("The database is still loading."))
     );
   }, []);
 

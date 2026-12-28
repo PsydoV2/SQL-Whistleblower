@@ -1,23 +1,23 @@
 {
   "chapterNumber": 1,
-  "title": "Der Einbruch",
+  "title": "The Break-In",
   "briefingMail": {
-    "from": "ermittlungsleiter@corp-security.internal",
-    "subject": "Neuer Fall: Unbefugter Zugriff",
-    "body": "Guten Morgen,\n\nletzte Nacht hat unser Sicherheitssystem einen Login außerhalb der Geschäftszeiten registriert. Jemand hat sich mit gültigen Zugangsdaten in unser System eingeloggt - mitten in der Nacht, als eigentlich niemand arbeiten sollte.\n\nBitte sichten Sie die Beweise und die Server-Logs und finden Sie heraus, wessen Zugangsdaten für den Login benutzt wurden.\n\nSobald Sie sich sicher sind, tragen Sie den Namen im Arrest-Tool ein.\n\n- Ermittlungsleiter, Corp-Security"
+    "from": "lead.investigator@corp-security.internal",
+    "subject": "New case: unauthorized access",
+    "body": "Good morning,\n\nlast night our security system recorded a login outside business hours. Someone signed in to our system with valid credentials, in the middle of the night, when nobody should have been working.\n\nPlease go through the evidence and the server logs and find out whose credentials were used for the login.\n\nOnce you are sure, enter the name in the Arrest Tool.\n\n- Lead Investigator, Corp-Security"
   },
   "evidence": [
     {
       "id": "ev_01",
-      "title": "Sicherheits-Alert",
+      "title": "Security alert",
       "type": "text",
-      "content": "Automatische Meldung des Intrusion-Detection-Systems: Login außerhalb der Geschäftszeiten um 03:14 Uhr am 11.03.2024, IP-Adresse 192.168.14.22, Login erfolgreich."
+      "content": "Automatic report from the intrusion detection system: login outside business hours at 03:14 on 11 March 2024, IP address 192.168.14.22, login successful."
     },
     {
       "id": "ev_02",
-      "title": "Notiz der Nachtwache",
+      "title": "Night guard's note",
       "type": "text",
-      "content": "Die Geschäftszeiten im Unternehmen sind Montag-Freitag von 08:00 bis 18:00 Uhr. Außerhalb dieser Zeiten sollte niemand ohne Sondergenehmigung im System aktiv sein."
+      "content": "The company's business hours are Monday to Friday, 08:00 to 18:00. Outside these hours nobody should be active in the system without special permission."
     }
   ],
   "additionalTables": {
@@ -58,6 +58,6 @@
     "type": "exact_match",
     "value": "Anna Müller"
   },
-  "hints": ["Schau dir die server_logs Tabelle an und filtere nach der IP-Adresse aus dem Sicherheits-Alert.", "Achte auf den genauen Zeitstempel (11.03.2024, 03:14 Uhr) - es gibt mehr als einen Log-Eintrag mit dieser IP-Adresse.", "Verknüpfe server_logs.employee_id mit employees.id, um den Namen zur ID zu finden."],
-  "debrief": "Der Login um 03:14 Uhr lief über das Konto von Anna Müller. Damit ist klar, wessen Zugangsdaten benutzt wurden.\n\nOb Anna auch selbst am Rechner saß, ist eine andere Frage. Genau darum geht es im nächsten Kapitel."
+  "hints": ["Look at the server_logs table and filter by the IP address from the security alert.", "Pay attention to the exact timestamp (2024-03-11, 03:14). There is more than one log entry with this IP address.", "Join server_logs.employee_id with employees.id to find the name that belongs to the ID."],
+  "debrief": "The login at 03:14 used Anna Müller's account. That settles whose credentials were used.\n\nWhether Anna was actually sitting at the computer is another question. That is exactly what the next chapter is about."
 }

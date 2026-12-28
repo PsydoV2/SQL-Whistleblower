@@ -15,7 +15,7 @@ function MainMenu({ onSelectStory }: MainMenuProps) {
     <div className={styles.menu}>
       <header className={styles.header}>
         <h1>SQL-Whistleblower</h1>
-        <p className={styles.subtitle}>Fälle lösen. Mit echtem SQL. Lies die Akte, befrag die Datenbank, verhafte die richtige Person.</p>
+        <p className={styles.subtitle}>Solve cases with real SQL. Read the file, question the database, arrest the right person.</p>
       </header>
       <div className={styles.grid}>
         {registry.stories.map((entry, index) => {
@@ -26,16 +26,16 @@ function MainMenu({ onSelectStory }: MainMenuProps) {
               className={styles.card}
               onClick={() => onSelectStory(entry.id, entry.path, entry.title)}
             >
-              <span className={styles.tab}>Akte {String(index + 1).padStart(2, "0")}</span>
+              <span className={styles.tab}>Case {String(index + 1).padStart(2, "0")}</span>
               <div className={styles.cardHeader}>
                 <h2>{entry.title}</h2>
                 {progress?.completed && progress.runFinished ? (
                   <span className={styles.badge}>
-                    Gelöst
+                    Solved
                     {progress.bestStars && (
                       <span
                         role="img"
-                        aria-label={`Bestwertung ${progress.bestStars} von ${MAX_STARS} Sternen`}
+                        aria-label={`Best rating: ${progress.bestStars} of ${MAX_STARS} stars`}
                       >
                         {" "}
                         {formatStars(progress.bestStars)}
@@ -44,7 +44,7 @@ function MainMenu({ onSelectStory }: MainMenuProps) {
                   </span>
                 ) : progress ? (
                   <span className={styles.badge}>
-                    Kapitel {progress.currentChapter}
+                    Chapter {progress.currentChapter}
                   </span>
                 ) : null}
               </div>
@@ -52,13 +52,13 @@ function MainMenu({ onSelectStory }: MainMenuProps) {
                 <p className={styles.description}>{entry.description}</p>
                 <div className={styles.meta}>
                   <span>{entry.difficulty}</span>
-                  <span>~{entry.estimatedMinutes} Min.</span>
+                  <span>~{entry.estimatedMinutes} min</span>
                   <span className={styles.action}>
                     {!progress
-                      ? "Fall öffnen"
+                      ? "Open case"
                       : progress.runFinished
-                        ? "Neu aufrollen"
-                        : "Weiter ermitteln"}
+                        ? "Reopen case"
+                        : "Continue"}
                   </span>
                 </div>
               </div>

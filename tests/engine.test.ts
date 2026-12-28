@@ -110,5 +110,5 @@ it("holt Fenster auf kleinen Bildschirmen ins Sichtfeld", () => {
 it("lehnt Kapitel mit Nummernlücke ab", () => {
   expect(() =>
     validateChapters([{ chapterNumber: 2, title: "X" } as Chapter]),
-  ).toThrow(/lückenlos/);
+  ).toThrow(/without gaps/);
 });

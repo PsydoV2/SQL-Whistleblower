@@ -1,29 +1,29 @@
 {
   "chapterNumber": 3,
-  "title": "Folge dem Geld",
+  "title": "Follow the Money",
   "briefingMail": {
-    "from": "revision@nordlicht-logistik.internal",
-    "subject": "Re: Re: Auffällige Freigaben - die Bankdaten sind da",
-    "body": "Guten Tag,\n\ndie Bank hat uns die Zahlungsdaten freigegeben (payments), und die Personalabteilung die Gehaltskonten (payroll_accounts).\n\nOffenbar wurde die Bankverbindung von Falkner Consulting irgendwann ausgetauscht. Vergleichen Sie, auf welche Konten das Geld für die Falkner-Rechnungen ging. Taucht eines davon bei unseren eigenen Leuten auf, haben wir den Kopf der Sache.\n\nBitte sorgfältig: Eine Übereinstimmung zwischen Zahlung und Gehaltskonto allein ist noch kein Beweis.\n\n- Interne Revision"
+    "from": "audit@nordlicht-logistik.internal",
+    "subject": "Re: Re: Suspicious approvals - the bank data is in",
+    "body": "Hello,\n\nthe bank has released the payment data (payments), and HR has given us the payroll accounts (payroll_accounts).\n\nIt looks like the bank details of Falkner Consulting were swapped at some point. Compare which accounts received the money for the Falkner invoices. If one of them belongs to our own people, we have the mastermind.\n\nPlease be careful: a match between a payment and a payroll account is not proof on its own.\n\n- Internal Audit"
   },
   "evidence": [
     {
       "id": "ev_06",
-      "title": "Aussage Oliver Brandt",
+      "title": "Statement by Oliver Brandt",
       "type": "text",
-      "content": "\"Mir wurde gesagt, die Beratung sei vertraulich und mit der Leitung abgestimmt. Ich sollte den Lieferanten anlegen und keine Fragen stellen. Von dem Geld habe ich nichts gesehen.\""
+      "content": "\"I was told the consulting was confidential and agreed with management. I was supposed to create the vendor and ask no questions. I never saw any of the money.\""
     },
     {
       "id": "ev_07",
-      "title": "Personalakte: Nebentätigkeit",
+      "title": "Personnel file: side business",
       "type": "text",
-      "content": "Petra Lang betreibt mit Genehmigung der Geschäftsführung ein Catering im Nebengewerbe und beliefert auch Firmenveranstaltungen. Die Zahlungen gehen auf ihr Privatkonto. Alle Lieferungen sind belegt."
+      "content": "With management's approval, Petra Lang runs a catering business on the side and also supplies company events. The payments go to her private account. All deliveries are documented."
     },
     {
       "id": "ev_08",
-      "title": "Hinweis der Bank",
+      "title": "Note from the bank",
       "type": "text",
-      "content": "payments.invoice_id verweist auf die bezahlte Rechnung. Die Spalte iban zeigt das tatsächliche Empfängerkonto der jeweiligen Zahlung."
+      "content": "payments.invoice_id refers to the invoice that was paid. The iban column shows the account that actually received each payment."
     }
   ],
   "additionalTables": {
@@ -154,9 +154,9 @@
     "value": "Henrik Vogt"
   },
   "hints": [
-    "Verknüpfe payments mit invoices und vendors, um nur die Zahlungen an Falkner Consulting zu sehen.",
-    "Gruppiere diese Zahlungen nach iban. Es gibt zwei Empfängerkonten.",
-    "Verknüpfe payments.iban mit payroll_accounts.iban und dann mit employees. Ohne den Filter auf Falkner Consulting landest du auch bei Petra Lang, deren Zahlungen sauber sind."
+    "Join payments with invoices and vendors to see only the payments to Falkner Consulting.",
+    "Group these payments by iban. There are two receiving accounts.",
+    "Join payments.iban with payroll_accounts.iban and then with employees. Without the filter on Falkner Consulting you will also end up with Petra Lang, whose payments are legitimate."
   ],
-  "debrief": "Henrik Vogt, Leiter Controlling, hat gestanden.\n\nEr kannte die Freigabegrenze und wusste, dass niemand Rechnungen mit dem Wareneingang abgleicht. Oliver Brandt ließ er den Scheinlieferanten anlegen, Claudia Bergers Vertrauen erledigte den Rest. Die ersten drei Zahlungen parkte er auf einem Zwischenkonto. Dann wurde er bequem und trug sein eigenes Gehaltskonto ein.\n\nPetra Lang ist entlastet. Und bei Nordlicht Logistik braucht ab heute jede Rechnung einen Liefernachweis."
+  "debrief": "Henrik Vogt, Head of Controlling, has confessed.\n\nHe knew the approval limit, and he knew that nobody compared invoices with goods receiving. He had Oliver Brandt create the fake vendor, and Claudia Berger's trust did the rest. He parked the first three payments in an intermediate account. Then he got lazy and entered his own payroll account.\n\nPetra Lang is cleared. And from today, every invoice at Nordlicht Logistik needs proof of delivery."
 }

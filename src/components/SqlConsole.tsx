@@ -125,16 +125,16 @@ function SqlConsole({
           <button
             className={styles.historyButton}
             onClick={onReset}
-            title="Alle Änderungen an den Daten verwerfen"
+            title="Discard all changes to the data"
           >
-            DB zurücksetzen
+            Reset DB
           </button>
           <button
             className={styles.historyButton}
             onClick={() => setHistoryOpen((open) => !open)}
             disabled={history.length === 0}
           >
-            Verlauf ({history.length})
+            History ({history.length})
           </button>
         </div>
       </div>
@@ -178,7 +178,7 @@ function SqlConsole({
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
           onScroll={handleScroll}
-          aria-label="SQL-Abfrage"
+          aria-label="SQL query"
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
@@ -189,13 +189,13 @@ function SqlConsole({
       <div className={styles.footer}>
         <span className={styles.status}>
           {running ? (
-            <span className={styles.hint}>Abfrage läuft…</span>
+            <span className={styles.hint}>Running query…</span>
           ) : lastRun ? (
             <span className={lastRun.ok ? styles.statusOk : styles.statusErr}>
               {lastRun.time} · {lastRun.summary}
             </span>
           ) : (
-            <span className={styles.hint}>Bereit</span>
+            <span className={styles.hint}>Ready</span>
           )}
         </span>
         <button
@@ -203,7 +203,7 @@ function SqlConsole({
           onClick={handleRun}
           disabled={running}
         >
-          Ausführen <kbd className={styles.kbd}>Strg ↵</kbd>
+          Run <kbd className={styles.kbd}>Ctrl ↵</kbd>
         </button>
       </div>
 

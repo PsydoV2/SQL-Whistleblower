@@ -1,6 +1,6 @@
 {
   "id": "story_02_die_geisterrechnung",
-  "title": "Die Geisterrechnung",
+  "title": "The Ghost Invoice",
   "author": "SQL-Whistleblower Team",
   "chapters": [
     "chapter_1.json",
@@ -17,20 +17,20 @@
         "hire_date"
       ],
       "rows": [
-        [1, "Claudia Berger", "Buchhaltung", "Sachbearbeiterin", "2016-04-01"],
-        [2, "Oliver Brandt", "Einkauf", "Einkäufer", "2019-08-15"],
-        [3, "Henrik Vogt", "Controlling", "Leiter Controlling", "2014-02-01"],
-        [4, "Petra Lang", "Personal", "Personalreferentin", "2018-05-14"],
-        [5, "Tim Seidel", "Buchhaltung", "Sachbearbeiter", "2021-10-01"],
-        [6, "Miriam Kaya", "Einkauf", "Leiterin Einkauf", "2015-01-12"],
-        [7, "Stefan Ullrich", "Lager", "Lagerleiter", "2012-06-18"],
-        [8, "Eva Lindner", "Buchhaltung", "Leiterin Buchhaltung", "2013-09-02"],
+        [1, "Claudia Berger", "Accounting", "Accounting Clerk", "2016-04-01"],
+        [2, "Oliver Brandt", "Purchasing", "Buyer", "2019-08-15"],
+        [3, "Henrik Vogt", "Controlling", "Head of Controlling", "2014-02-01"],
+        [4, "Petra Lang", "HR", "HR Officer", "2018-05-14"],
+        [5, "Tim Seidel", "Accounting", "Accounting Clerk", "2021-10-01"],
+        [6, "Miriam Kaya", "Purchasing", "Head of Purchasing", "2015-01-12"],
+        [7, "Stefan Ullrich", "Warehouse", "Warehouse Manager", "2012-06-18"],
+        [8, "Eva Lindner", "Accounting", "Head of Accounting", "2013-09-02"],
         [9, "Rafael Costa", "IT", "Administrator", "2020-03-09"],
-        [10, "Hannah Böhm", "Vertrieb", "Key-Account-Managerin", "2017-11-20"],
-        [11, "Karsten Wulff", "Lager", "Staplerfahrer", "2022-02-07"],
-        [12, "Aylin Demir", "Einkauf", "Einkäuferin", "2020-07-01"],
-        [13, "Georg Pohl", "Geschäftsführung", "Geschäftsführer", "2009-01-01"],
-        [14, "Nele Jansen", "Vertrieb", "Vertriebsassistentin", "2023-04-17"]
+        [10, "Hannah Böhm", "Sales", "Key Account Manager", "2017-11-20"],
+        [11, "Karsten Wulff", "Warehouse", "Forklift Driver", "2022-02-07"],
+        [12, "Aylin Demir", "Purchasing", "Buyer", "2020-07-01"],
+        [13, "Georg Pohl", "Management", "Managing Director", "2009-01-01"],
+        [14, "Nele Jansen", "Sales", "Sales Assistant", "2023-04-17"]
       ]
     },
     "vendors": {

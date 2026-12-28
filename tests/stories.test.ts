@@ -20,7 +20,7 @@ const SOLUTIONS: Record<string, string[]> = {
     `SELECT e.name FROM server_logs s JOIN employees e ON e.id = s.employee_id
      WHERE s.ip_address = '192.168.14.22' AND s.timestamp = '2024-03-11 03:14:00'`,
     `SELECT DISTINCT e.name FROM badge_logs b JOIN employees e ON e.id = b.employee_id
-     WHERE b.entrance = 'Serverraum'
+     WHERE b.entrance = 'Server room'
        AND b.scan_time BETWEEN '2024-03-11 00:00:00' AND '2024-03-11 06:00:00'`,
   ],
   story_02_die_geisterrechnung: [

@@ -11,6 +11,6 @@ it("färbt SQL ein, ohne den Text zu verändern", () => {
 });
 
 it("erklärt bekannte Fehler und lässt unbekannte offen", () => {
-  expect(explainSqlError("no such table: foo")).toContain("„foo“");
+  expect(explainSqlError("no such table: foo")).toContain("“foo”");
   expect(explainSqlError("etwas anderes")).toBeNull();
 });

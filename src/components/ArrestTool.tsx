@@ -41,11 +41,11 @@ function ArrestTool({ onSubmit, errorMessage }: ArrestToolProps) {
             <Avatar name={pendingName} size={72} />
             <div>
               <p className={styles.confirmQuestion}>
-                Haftbefehl gegen <strong>{pendingName}</strong> ausstellen?
+                Issue an arrest warrant for <strong>{pendingName}</strong>?
               </p>
               <p className={styles.confirmWarning}>
-                Eine Verhaftung ist folgenschwer. Stell sicher, dass die
-                Beweislage eindeutig ist.
+                An arrest has serious consequences. Make sure the evidence is
+                conclusive.
               </p>
             </div>
           </div>
@@ -54,10 +54,10 @@ function ArrestTool({ onSubmit, errorMessage }: ArrestToolProps) {
               className={styles.cancelButton}
               onClick={() => setPendingName(null)}
             >
-              Abbrechen
+              Cancel
             </button>
             <button className={styles.submitButton} onClick={handleConfirm}>
-              Verhaftung bestätigen
+              Confirm arrest
             </button>
           </div>
         </div>
@@ -68,7 +68,7 @@ function ArrestTool({ onSubmit, errorMessage }: ArrestToolProps) {
   return (
     <div className={styles.tool}>
       <p className={styles.label}>
-        Wen verhaftest du? Gib den vollen Namen der verdächtigen Person ein.
+        Who are you arresting? Enter the suspect's full name.
       </p>
       <div className={styles.row}>
         <input
@@ -77,10 +77,10 @@ function ArrestTool({ onSubmit, errorMessage }: ArrestToolProps) {
           value={name}
           onChange={(event) => setName(event.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Name eingeben..."
+          placeholder="Enter name..."
         />
         <button className={styles.submitButton} onClick={handleRequest}>
-          Verhaften
+          Arrest
         </button>
       </div>
       {errorMessage && <p className={styles.error}>{errorMessage}</p>}

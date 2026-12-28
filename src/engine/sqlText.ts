@@ -22,12 +22,12 @@ export function tokenizeSql(sql: string): { text: string; kind: TokenKind }[] {
 /** Übersetzt häufige SQLite-Fehler in einen konkreten nächsten Schritt. */
 export function explainSqlError(error: string): string | null {
   const rules: [RegExp, (name: string) => string][] = [
-    [/no such table: (.+)/, (n) => `Die Tabelle „${n}“ gibt es nicht. Alle Namen stehen im Fenster „Tabellen“.`],
-    [/no such column: (.+)/, (n) => `Die Spalte „${n}“ gibt es nicht. Texte gehören in einfache Anführungszeichen, z. B. 'Text'.`],
-    [/ambiguous column name: (.+)/, (n) => `„${n}“ kommt in mehreren Tabellen vor. Schreib den Tabellennamen davor, z. B. employees.${n}.`],
-    [/near "(.+)": syntax error/, (n) => `Kurz vor oder bei „${n}“ stimmt etwas nicht. Fehlt ein Komma oder ist ein Schlüsselwort vertippt?`],
-    [/(incomplete input)/, () => "Die Abfrage ist unvollständig. Fehlt am Ende etwas oder ist eine Klammer offen?"],
-    [/misuse of aggregate: (.+)/, () => "COUNT, SUM & Co. dürfen nicht in WHERE stehen. Nutze dafür HAVING nach GROUP BY."],
+    [/no such table: (.+)/, (n) => `There is no table “${n}”. The “Tables” window lists all names.`],
+    [/no such column: (.+)/, (n) => `There is no column “${n}”. Text values need single quotes, e.g. 'text'.`],
+    [/ambiguous column name: (.+)/, (n) => `“${n}” exists in more than one table. Put the table name in front, e.g. employees.${n}.`],
+    [/near "(.+)": syntax error/, (n) => `Something is wrong at or just before “${n}”. Is a comma missing or a keyword misspelled?`],
+    [/(incomplete input)/, () => "The query is incomplete. Is something missing at the end or a bracket still open?"],
+    [/misuse of aggregate: (.+)/, () => "COUNT, SUM and similar functions are not allowed in WHERE. Use HAVING after GROUP BY instead."],
   ];
   for (const [pattern, explain] of rules) {
     const match = error.match(pattern);

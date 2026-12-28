@@ -163,7 +163,7 @@ function FloatingWindow({
             className={styles.controlButton}
             onClick={onMinimize}
             onPointerDown={(event) => event.stopPropagation()}
-            aria-label="Fenster minimieren"
+            aria-label="Minimize window"
           >
             <span className={styles.minGlyph} />
           </button>
@@ -171,7 +171,7 @@ function FloatingWindow({
             className={styles.controlButton}
             onClick={onToggleMaximize}
             onPointerDown={(event) => event.stopPropagation()}
-            aria-label={maximized ? "Fenster wiederherstellen" : "Fenster maximieren"}
+            aria-label={maximized ? "Restore window" : "Maximize window"}
           >
             <span className={maximized ? styles.restoreGlyph : styles.maxGlyph} />
           </button>
@@ -179,7 +179,7 @@ function FloatingWindow({
             className={styles.closeButton}
             onClick={onClose}
             onPointerDown={(event) => event.stopPropagation()}
-            aria-label="Fenster schließen"
+            aria-label="Close window"
           >
             ×
           </button>

@@ -2,17 +2,17 @@
   "stories": [
     {
       "id": "story_01_der_einbruch",
-      "title": "Der Einbruch",
-      "description": "Mitten in der Nacht meldet das Sicherheitssystem einen Login. Finde heraus, wer sich unbefugt Zugriff auf die Firmensysteme verschafft hat.",
-      "difficulty": "leicht",
+      "title": "The Break-In",
+      "description": "In the middle of the night, the security system reports a login. Find out who gained unauthorized access to the company's systems.",
+      "difficulty": "easy",
       "estimatedMinutes": 20,
       "path": "stories/story_01_der_einbruch/"
     },
     {
       "id": "story_02_die_geisterrechnung",
-      "title": "Die Geisterrechnung",
-      "description": "Bei einer Spedition verschwindet Geld, Rechnung für Rechnung. Folge der Spur vom Freigabestempel bis zum Konto.",
-      "difficulty": "mittel",
+      "title": "The Ghost Invoice",
+      "description": "Money is vanishing from a haulage company, one invoice at a time. Follow the trail from the approval stamp to the bank account.",
+      "difficulty": "medium",
       "estimatedMinutes": 35,
       "path": "stories/story_02_die_geisterrechnung/"
     }

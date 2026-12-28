@@ -49,7 +49,7 @@ export class SqlClient {
   /** Startet Worker und Datenbank, falls sie nicht schon laufen. */
   start(): Promise<unknown> {
     if (this.disposed) {
-      return Promise.reject(new Error("Datenbank wurde geschlossen."));
+      return Promise.reject(new Error("The database was closed."));
     }
     if (this.ready) {
       return this.ready;
@@ -60,7 +60,7 @@ export class SqlClient {
       this.handleResponse(event.data);
     worker.onerror = () => {
       if (this.worker === worker) {
-        this.stop(new Error("Die Datenbank konnte nicht geladen werden."));
+        this.stop(new Error("The database could not be loaded."));
       }
     };
     const ready = this.send(worker, {
@@ -80,15 +80,15 @@ export class SqlClient {
     await this.start();
     const worker = this.worker;
     if (!worker) {
-      throw new Error("Die Datenbank wurde zurückgesetzt.");
+      throw new Error("The database was reset.");
     }
     const timer = setTimeout(() => {
       if (this.worker === worker) {
         this.stop(
           new Error(
-            `Abfrage nach ${QUERY_TIMEOUT_MS / 1000} Sekunden abgebrochen. ` +
-              "Fehlt eine JOIN-Bedingung oder ein LIMIT? " +
-              "Die Datenbank wurde auf den Originalzustand zurückgesetzt.",
+            `Query cancelled after ${QUERY_TIMEOUT_MS / 1000} seconds. ` +
+              "Is a JOIN condition or a LIMIT missing? " +
+              "The database was reset to its original state.",
           ),
         );
       }
@@ -103,13 +103,13 @@ export class SqlClient {
 
   /** Verwirft alle Änderungen und stellt die Originaldaten wieder her. */
   reset(): Promise<unknown> {
-    this.stop(new Error("Die Datenbank wurde zurückgesetzt."));
+    this.stop(new Error("The database was reset."));
     return this.start();
   }
 
   dispose(): void {
     this.disposed = true;
-    this.stop(new Error("Datenbank wurde geschlossen."));
+    this.stop(new Error("The database was closed."));
   }
 
   private send(worker: Worker, body: RequestBody): Promise<QueryOutcome | null> {

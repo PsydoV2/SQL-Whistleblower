@@ -8,7 +8,7 @@ interface PanicOverlayProps {
 // Neutrale "Tarn"-Ansicht (Boss-Key): überdeckt den Spiel-Tab unauffällig,
 // nachdem im Vordergrund bereits ein echter neuer Tab geöffnet wurde.
 // Tab-Titel und Favicon werden auf eine harmlose Standard-Ansicht getauscht.
-const DECOY_TITLE = "Neuer Tab";
+const DECOY_TITLE = "New Tab";
 
 // Schlichtes, neutrales Favicon (grauer Kreis) als Data-URI.
 const DECOY_FAVICON =
@@ -53,10 +53,10 @@ function PanicOverlay({ onDismiss }: PanicOverlayProps) {
       onClick={onDismiss}
       role="button"
       tabIndex={0}
-      title="Klicken oder Esc drücken, um fortzufahren"
+      title="Click or press Esc to continue"
     >
       <div className={styles.spinner} aria-hidden="true" />
-      <p className={styles.hint}>Klicken oder Esc, um fortzufahren</p>
+      <p className={styles.hint}>Click or press Esc to continue</p>
     </div>
   );
 }

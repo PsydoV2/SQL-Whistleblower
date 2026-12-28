@@ -62,7 +62,7 @@ describe("LoginScreen", () => {
     const { unmount } = render(
       <LoginScreen storyTitle="X" onLogin={onLogin} onCancel={() => {}} />,
     );
-    fireEvent.click(screen.getByLabelText("Anmelden"));
+    fireEvent.click(screen.getByLabelText("Log in"));
     unmount();
     vi.advanceTimersByTime(2000);
     expect(onLogin).not.toHaveBeenCalled();
@@ -97,7 +97,7 @@ describe("SqlClient", () => {
   it("bricht zu lange Abfragen ab und läuft danach weiter", async () => {
     vi.useFakeTimers();
     const { client, workers } = setup();
-    const endless = expect(client.run("endlos")).rejects.toThrow(/abgebrochen/);
+    const endless = expect(client.run("endlos")).rejects.toThrow(/cancelled/);
     await vi.advanceTimersByTimeAsync(QUERY_TIMEOUT_MS);
     await endless;
     expect(workers[0].terminate).toHaveBeenCalled();
@@ -112,6 +112,6 @@ describe("SqlClient", () => {
     await client.run("SELECT 1");
     expect(workers).toHaveLength(2);
     client.dispose();
-    await expect(client.run("SELECT 1")).rejects.toThrow(/geschlossen/);
+    await expect(client.run("SELECT 1")).rejects.toThrow(/closed/);
   });
 });

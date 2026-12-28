@@ -1,29 +1,29 @@
 {
   "chapterNumber": 2,
-  "title": "Der Lieferant ohne Lieferung",
+  "title": "The Vendor That Never Delivered",
   "briefingMail": {
-    "from": "revision@nordlicht-logistik.internal",
-    "subject": "Re: Auffällige Freigaben - wer liefert hier eigentlich?",
-    "body": "Guten Tag,\n\nClaudia Berger arbeitet mit uns zusammen. Sie war leichtgläubig, aber wir glauben nicht, dass sie das Geld bekommen hat.\n\nWir haben jetzt die Tabelle deliveries aus dem Wareneingang. Darin steht jeder Liefer- und Leistungsnachweis, auch für Dienstleister. Wenn ein Lieferant Rechnungen stellt, aber nie etwas geliefert hat, dann gibt es ihn vermutlich nur auf dem Papier.\n\nFinden Sie diesen Lieferanten und die Person, die ihn im System angelegt hat.\n\n- Interne Revision"
+    "from": "audit@nordlicht-logistik.internal",
+    "subject": "Re: Suspicious approvals - who is actually delivering here?",
+    "body": "Hello,\n\nClaudia Berger is cooperating with us. She was gullible, but we do not believe she received the money.\n\nWe now have the deliveries table from goods receiving. It lists every proof of delivery or service, including those of service providers. If a vendor sends invoices but has never delivered anything, it probably exists only on paper.\n\nFind that vendor and the person who created it in the system.\n\n- Internal Audit"
   },
   "evidence": [
     {
       "id": "ev_03",
-      "title": "Aussage Claudia Berger",
+      "title": "Statement by Claudia Berger",
       "type": "text",
-      "content": "\"Ich prüfe, ob der Lieferant im System steht und ob der Betrag unter meiner Grenze liegt. Ob etwas geliefert wurde, sehe ich in meiner Maske gar nicht.\""
+      "content": "\"I check whether the vendor is in the system and whether the amount is below my limit. My screen doesn't show whether anything was delivered.\""
     },
     {
       "id": "ev_04",
-      "title": "Auskunft des Lagers",
+      "title": "Information from the warehouse",
       "type": "text",
-      "content": "Ohne Nachweis in deliveries wurde nichts geliefert und nichts geleistet, Ausnahmen gibt es nicht. Achtung: Neue Lieferanten ohne bisherige Aufträge haben natürlich auch noch keinen Nachweis."
+      "content": "Without a record in deliveries, nothing was delivered and no service was provided. There are no exceptions. Careful: new vendors without any orders yet naturally have no records either."
     },
     {
       "id": "ev_05",
-      "title": "Stammdaten-Info",
+      "title": "Master data note",
       "type": "text",
-      "content": "Die Spalte vendors.created_by enthält die Mitarbeiter-ID der Person, die den Lieferanten angelegt hat."
+      "content": "The column vendors.created_by contains the employee ID of the person who created the vendor."
     }
   ],
   "additionalTables": {
@@ -120,9 +120,9 @@
     "value": "Oliver Brandt"
   },
   "hints": [
-    "Gesucht ist ein Lieferant, der in invoices vorkommt, aber nicht in deliveries.",
-    "Das geht mit einer Unterabfrage: WHERE id IN (SELECT vendor_id FROM invoices) AND id NOT IN (SELECT vendor_id FROM deliveries).",
-    "Verknüpfe vendors.created_by mit employees.id, um den Namen zur ID zu finden."
+    "You are looking for a vendor that appears in invoices but not in deliveries.",
+    "A subquery does the job: WHERE id IN (SELECT vendor_id FROM invoices) AND id NOT IN (SELECT vendor_id FROM deliveries).",
+    "Join vendors.created_by with employees.id to find the name that belongs to the ID."
   ],
-  "debrief": "Falkner Consulting hat elf Rechnungen gestellt und nie etwas geliefert. Angelegt hat die Firma Oliver Brandt.\n\nEr räumt das ein, beteuert aber, nur eine Anweisung von oben ausgeführt zu haben. Wer sie gab, will er nicht sagen. Bleibt die älteste Frage der Ermittlungsarbeit: Wohin ist das Geld geflossen?"
+  "debrief": "Falkner Consulting sent eleven invoices and never delivered anything. The company was created in the system by Oliver Brandt.\n\nHe admits it but insists he was only following instructions from above. He won't say whose. That leaves the oldest question in detective work: where did the money go?"
 }

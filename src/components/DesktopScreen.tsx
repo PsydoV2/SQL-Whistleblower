@@ -44,10 +44,10 @@ interface WindowConfig extends WindowDefaults {
 
 const WINDOW_CONFIG: Record<WindowKey, WindowConfig> = {
   mail: { label: "Mail", glyph: <Icon name="mail" />, width: 440, height: 430, position: { x: 128, y: 20 } },
-  evidence: { label: "Beweise", glyph: <Icon name="evidence" />, width: 440, height: 430, position: { x: 148, y: 90 } },
-  tables: { label: "Tabellen", glyph: <Icon name="tables" />, width: 460, height: 380, position: { x: 128, y: 280 } },
-  sql: { label: "SQL-Konsole", glyph: <Icon name="sql" />, width: 660, height: 640, position: { x: 604, y: 20 } },
-  arrest: { label: "Arrest-Tool", glyph: <Icon name="arrest" />, width: 440, height: 260, position: { x: 128, y: 400 } },
+  evidence: { label: "Evidence", glyph: <Icon name="evidence" />, width: 440, height: 430, position: { x: 148, y: 90 } },
+  tables: { label: "Tables", glyph: <Icon name="tables" />, width: 460, height: 380, position: { x: 128, y: 280 } },
+  sql: { label: "SQL Console", glyph: <Icon name="sql" />, width: 660, height: 640, position: { x: 604, y: 20 } },
+  arrest: { label: "Arrest Tool", glyph: <Icon name="arrest" />, width: 440, height: 260, position: { x: 128, y: 400 } },
 };
 
 const DESKTOP_ICON_ORDER: WindowKey[] = [
@@ -217,7 +217,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
   async function handleRunQuery(sql: string) {
     if (queryRunning) return;
     const token = ++queryTokenRef.current;
-    const time = new Date().toLocaleTimeString("de-DE");
+    const time = new Date().toLocaleTimeString("en-GB");
     const trimmed = sql.trim();
     setQueryRunning(true);
     setSqlHistory((prev) =>
@@ -232,14 +232,14 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
       setQueryError(null);
       setSqlLastRun({
         time,
-        summary: `${capped ? "über " : ""}${rowCount.toLocaleString("de-DE")} Zeile(n) · ${Math.max(1, Math.round(durationMs))} ms`,
+        summary: `${capped ? "over " : ""}${rowCount.toLocaleString("en-GB")} ${rowCount === 1 ? "row" : "rows"} · ${Math.max(1, Math.round(durationMs))} ms`,
         ok: true,
       });
     } catch (err) {
       if (token !== queryTokenRef.current) return;
       setQueryResults(null);
       setQueryError(err instanceof Error ? err.message : String(err));
-      setSqlLastRun({ time, summary: "Fehler in der Abfrage", ok: false });
+      setSqlLastRun({ time, summary: "Query failed", ok: false });
     }
     setQueryRunning(false);
   }
@@ -247,16 +247,16 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
   async function handleResetDatabase() {
     clearQueryState();
     const token = queryTokenRef.current;
-    const time = new Date().toLocaleTimeString("de-DE");
+    const time = new Date().toLocaleTimeString("en-GB");
     let info: SqlRunInfo = {
       time,
-      summary: "Datenbank zurückgesetzt",
+      summary: "Database reset",
       ok: true,
     };
     try {
       await database.reset();
     } catch {
-      info = { time, summary: "Zurücksetzen fehlgeschlagen", ok: false };
+      info = { time, summary: "Reset failed", ok: false };
     }
     if (token === queryTokenRef.current) setSqlLastRun(info);
   }
@@ -281,7 +281,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
     );
     if (verdict === "unknown") {
       setArrestError(
-        `"${name}" taucht in keiner Tabelle auf. Prüfe die Schreibweise. Das zählt nicht als Fehlverhaftung.`,
+        `"${name}" does not appear in any table. Check the spelling. This does not count as a wrongful arrest.`,
       );
       return;
     }
@@ -289,7 +289,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
       setWrongArrests(wrongArrests + 1);
       updateStoryProgress(storyId, { wrongArrests: wrongArrests + 1 });
       setArrestError(
-        `"${name}" ist nicht die gesuchte Person. Das war Fehlverhaftung Nr. ${wrongArrests + 1} und kostet Bewertung.`,
+        `"${name}" is not the person we are looking for. That was wrongful arrest no. ${wrongArrests + 1} and it lowers your rating.`,
       );
       return;
     }
@@ -370,7 +370,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
     return (
       <div className={styles.screen}>
         <div className={styles.centered}>
-          Story konnte nicht geladen werden: {loadError}
+          Could not load the story: {loadError}
         </div>
       </div>
     );
@@ -379,7 +379,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
   if (!loadedStory || !currentChapter) {
     return (
       <div className={styles.screen}>
-        <div className={styles.centered}>Story wird geladen...</div>
+        <div className={styles.centered}>Loading story...</div>
       </div>
     );
   }
@@ -425,7 +425,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
 
       <Taskbar
         storyTitle={loadedStory.story.title}
-        chapterLabel={`Kapitel ${currentChapter.chapterNumber}: ${currentChapter.title}`}
+        chapterLabel={`Chapter ${currentChapter.chapterNumber}: ${currentChapter.title}`}
         windows={wm.windows.map((win) => ({
           key: win.key,
           label: WINDOW_CONFIG[win.key].label,
@@ -441,26 +441,26 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
 
       {transition?.kind === "chapter" && (
         <ChapterTransition
-          eyebrow="Richtige Spur"
-          title={`Kapitel ${currentChapterNumber} abgeschlossen`}
+          eyebrow="On the right track"
+          title={`Chapter ${currentChapterNumber} complete`}
           suspect={currentChapter.solution.value}
           text={currentChapter.debrief}
-          buttonLabel={`Weiter zu Kapitel ${transition.nextChapter}`}
+          buttonLabel={`Continue to chapter ${transition.nextChapter}`}
           onContinue={() => handleContinueToNextChapter(transition.nextChapter)}
         />
       )}
       {transition?.kind === "completed" && (
         <ChapterTransition
-          eyebrow="Fall abgeschlossen"
+          eyebrow="Case closed"
           title={loadedStory.story.title}
           suspect={currentChapter.solution.value}
           text={currentChapter.debrief}
           rating={{
             stars: formatStars(transition.stars),
-            label: `${transition.stars} von 3 Sternen`,
-            detail: `${countLabel(wrongArrests, "Fehlverhaftung", "Fehlverhaftungen")}, ${countLabel(hintsUsed, "Hinweis", "Hinweise")}`,
+            label: `${transition.stars} of 3 stars`,
+            detail: `${countLabel(wrongArrests, "wrongful arrest", "wrongful arrests")}, ${countLabel(hintsUsed, "hint", "hints")}`,
           }}
-          buttonLabel="Zurück zum Hauptmenü"
+          buttonLabel="Back to main menu"
           onContinue={onExitToMenu}
         />
       )}

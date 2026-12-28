@@ -7,8 +7,7 @@
   justify-content: center;
   gap: 1.5rem;
   padding: 2rem;
-  background:
-    radial-gradient(ellipse at 50% 30%, #4c84d0 0%, #2f5fa8 45%, #1b3d72 100%);
+  background: var(--bg);
   color: #ffffff;
 }
 
@@ -39,15 +38,11 @@
 
 .caseLabel {
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
   color: rgba(255, 255, 255, 0.7);
 }
 
 .caseTitle {
-  font-size: 1.4rem;
-  font-weight: 600;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  font: 700 2.2rem var(--font-display);
 }
 
 .tile {
@@ -65,15 +60,13 @@
   align-items: center;
   justify-content: center;
   font-size: 3.4rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(210, 228, 250, 0.85));
-  border: 3px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  background: var(--chrome);
+  color: var(--mark);
 }
 
 .userName {
   font-size: 1.3rem;
   font-weight: 600;
-  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
 }
 
 .loginForm {
@@ -92,23 +85,22 @@
 }
 
 .password:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+  outline: 2px solid var(--mark);
 }
 
 .loginButton {
   width: 2.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: none;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background: var(--mark);
+  color: #221a00;
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .loginButton:hover {
-  background: rgba(255, 255, 255, 0.34);
+  background: var(--mark-strong);
 }
 
 .welcome {

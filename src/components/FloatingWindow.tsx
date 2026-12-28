@@ -17,10 +17,11 @@ const MIN_HEIGHT = 160;
 
 interface FloatingWindowProps {
   title: string;
-  glyph: string;
+  glyph: ReactNode;
   position: WindowPosition;
   size: WindowSize;
   zIndex: number;
+  active: boolean;
   minimized: boolean;
   maximized: boolean;
   onClose: () => void;
@@ -38,6 +39,7 @@ function FloatingWindow({
   position,
   size,
   zIndex,
+  active,
   minimized,
   maximized,
   onClose,
@@ -138,7 +140,9 @@ function FloatingWindow({
 
   return (
     <div
-      className={`${styles.window} ${maximized ? styles.windowMaximized : ""}`}
+      className={`${styles.window} ${maximized ? styles.windowMaximized : ""} ${active ? styles.windowActive : ""}`}
+      role="region"
+      aria-label={title}
       style={positionStyle}
       onPointerDownCapture={onFocus}
     >

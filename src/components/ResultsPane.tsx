@@ -1,5 +1,6 @@
 import { memo } from "react";
 import type { QueryResult } from "../engine/sqlEngine";
+import { explainSqlError } from "../engine/sqlText";
 import styles from "./ResultsPane.module.css";
 
 interface ResultsPaneProps {
@@ -9,9 +10,13 @@ interface ResultsPaneProps {
 
 function ResultsPane({ results, error }: ResultsPaneProps) {
   if (error) {
+    const explanation = explainSqlError(error);
     return (
       <div className={styles.pane}>
-        <div className={styles.error}>{error}</div>
+        <div className={styles.error} role="alert">
+          {explanation && <p className={styles.explanation}>{explanation}</p>}
+          {error}
+        </div>
       </div>
     );
   }
@@ -20,8 +25,8 @@ function ResultsPane({ results, error }: ResultsPaneProps) {
     return (
       <div className={styles.pane}>
         <p className={styles.placeholder}>
-          Noch keine Query ausgeführt. Schreib eine SQL-Abfrage in der Konsole
-          und klicke auf "Ausführen".
+          Hier erscheint das Ergebnis deiner Abfrage. Welche Tabellen es gibt,
+          siehst du im Fenster „Tabellen“.
         </p>
       </div>
     );

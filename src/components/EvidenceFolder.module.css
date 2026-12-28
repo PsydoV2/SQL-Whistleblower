@@ -8,7 +8,7 @@
   border: 1px solid var(--border-dim);
   border-radius: 6px;
   padding: 0.7rem 0.85rem;
-  background: #f7fafd;
+  background: var(--surface-sunken);
   box-shadow: 0 1px 3px rgba(20, 50, 100, 0.08);
 }
 
@@ -34,14 +34,14 @@
 .hints {
   margin-top: 0.5rem;
   padding: 0.7rem 0.9rem;
-  background: #fff9dd;
-  border: 1px solid #ecdd9a;
+  background: #fdf6d8;
+  border: 1px solid #e2cd7a;
   border-radius: 6px;
 }
 
 .hintsTitle {
   font-size: 0.78rem;
-  color: #8a6d1f;
+  color: #4f3f05;
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
@@ -49,7 +49,7 @@
 .hintsIntro {
   margin: 0 0 0.6rem;
   font-size: 0.85rem;
-  color: #6b5a1f;
+  color: #4f3f05;
   font-style: italic;
 }
 
@@ -57,17 +57,17 @@
   margin: 0 0 0.6rem;
   padding-left: 1.1rem;
   font-size: 0.85rem;
-  color: #6b5a1f;
+  color: #4f3f05;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
 .hintButton {
-  background: linear-gradient(180deg, #fdf1b8 0%, #f2df84 100%);
-  border: 1px solid #d8c25e;
+  background: var(--mark);
+  border: 1px solid #b8901a;
   border-radius: 5px;
-  color: #6b5a1f;
+  color: #4f3f05;
   font-size: 0.82rem;
   font-weight: 600;
   padding: 0.35rem 0.8rem;
@@ -75,5 +75,5 @@
 }
 
 .hintButton:hover {
-  background: linear-gradient(180deg, #fef6c9 0%, #f6e79a 100%);
+  background: var(--mark-strong);
 }

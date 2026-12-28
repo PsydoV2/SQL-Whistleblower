@@ -45,13 +45,13 @@
 }
 
 .table th {
-  background: linear-gradient(180deg, #f5f8fc 0%, #e2e9f2 100%);
+  background: var(--surface-sunken);
   color: var(--text-bright);
   font-weight: 600;
 }
 
 .table tr:nth-child(even) td {
-  background: #f7fafd;
+  background: var(--surface-sunken);
 }
 
 .rowCount {
@@ -59,4 +59,19 @@
   color: var(--text-faint);
   font-size: 0.8rem;
   font-family: var(--font-sans);
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+}
+
+.table tbody tr:hover td {
+  background: var(--accent-muted);
+}
+
+.explanation {
+  margin: 0 0 0.4rem;
+  font: 0.92rem/1.5 var(--font-sans);
+  color: var(--text);
 }

@@ -1,28 +1,37 @@
 :root {
-  --bg: #dbe8f6;
+  --bg: #17302f;
   --surface: #ffffff;
-  --surface-hover: #eaf2fc;
-  --border: #a9bdd6;
-  --border-bright: #5b8fd6;
-  --border-dim: #cdddf0;
-  --text: #1f2733;
-  --text-bright: #0b3d78;
-  --text-muted: #52606f;
-  --text-faint: #8593a3;
-  --accent: #2f6fc7;
-  --accent-muted: rgba(47, 111, 199, 0.12);
-  --danger: #c0392b;
-  --danger-muted: rgba(192, 57, 43, 0.12);
-  --success: #2f9e44;
-  --success-muted: rgba(47, 158, 68, 0.12);
+  --surface-hover: #e9f0ee;
+  --surface-sunken: #f2f5f4;
+  --border: #aebbb8;
+  --border-bright: #1f5f5b;
+  --border-dim: #d8e0de;
+  --text: #1a2423;
+  --text-bright: #0f2e2c;
+  --text-muted: #46544f;
+  --text-faint: #5f6d69;
+  --accent: #1f5f5b;
+  --accent-strong: #154643;
+  --accent-muted: rgba(31, 95, 91, 0.1);
+  --mark: #f2c230;
+  --mark-strong: #ffd451;
+  --danger: #b3372a;
+  --danger-strong: #8f281d;
+  --danger-muted: rgba(179, 55, 42, 0.08);
+  --success: #23703d;
+  --success-muted: rgba(35, 112, 61, 0.12);
+  --chrome: #0e201f;
+  --on-dark: #e6eeec;
+  --on-dark-muted: #a5b8b4;
 
-  --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  --font-mono: Consolas, "Courier New", monospace;
+  /* DIN-Schrift wie auf Behördenschildern, sonst die Systemschrift. */
+  --font-display: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, Menlo, monospace;
 
   color-scheme: light;
   color: var(--text);
-  background: linear-gradient(180deg, #bcd6f0 0%, #eef4fb 45%, #dbe8f5 100%)
-    fixed;
+  background: var(--bg);
   font: 15px/1.5 var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -47,7 +56,7 @@ h2,
 h3 {
   font-weight: 600;
   margin: 0;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  font-family: var(--font-display);
 }
 
 button {
@@ -66,7 +75,7 @@ table {
 /* Light, unobtrusive scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-bright) var(--border-dim);
+  scrollbar-color: var(--border) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -79,7 +88,22 @@ table {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: var(--border-bright);
+  background: var(--border);
   border: 2px solid var(--border-dim);
   border-radius: 6px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--chrome);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

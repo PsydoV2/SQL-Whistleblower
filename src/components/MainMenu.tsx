@@ -15,10 +15,10 @@ function MainMenu({ onSelectStory }: MainMenuProps) {
     <div className={styles.menu}>
       <header className={styles.header}>
         <h1>SQL-Whistleblower</h1>
-        <p className={styles.subtitle}>Fälle lösen. Mit echtem SQL.</p>
+        <p className={styles.subtitle}>Fälle lösen. Mit echtem SQL. Lies die Akte, befrag die Datenbank, verhafte die richtige Person.</p>
       </header>
       <div className={styles.grid}>
-        {registry.stories.map((entry) => {
+        {registry.stories.map((entry, index) => {
           const progress = getStoryProgress(entry.id);
           return (
             <button
@@ -26,6 +26,7 @@ function MainMenu({ onSelectStory }: MainMenuProps) {
               className={styles.card}
               onClick={() => onSelectStory(entry.id, entry.path, entry.title)}
             >
+              <span className={styles.tab}>Akte {String(index + 1).padStart(2, "0")}</span>
               <div className={styles.cardHeader}>
                 <h2>{entry.title}</h2>
                 {progress?.completed && progress.runFinished ? (
@@ -52,6 +53,13 @@ function MainMenu({ onSelectStory }: MainMenuProps) {
                 <div className={styles.meta}>
                   <span>{entry.difficulty}</span>
                   <span>~{entry.estimatedMinutes} Min.</span>
+                  <span className={styles.action}>
+                    {!progress
+                      ? "Fall öffnen"
+                      : progress.runFinished
+                        ? "Neu aufrollen"
+                        : "Weiter ermitteln"}
+                  </span>
                 </div>
               </div>
             </button>

@@ -73,9 +73,9 @@ export function useWindowManager<K extends string>(
     [create],
   );
 
-  /** Schließt alles und öffnet nur das angegebene Fenster. */
+  /** Schließt alles und öffnet nur diese Fenster, das letzte liegt oben. */
   const resetTo = useCallback(
-    (key: K) => setWindows([create(key)]),
+    (keys: K[]) => setWindows(keys.map(create)),
     [create],
   );
 

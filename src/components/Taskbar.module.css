@@ -3,12 +3,12 @@
   z-index: 500;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.6rem;
+  gap: 0.6rem;
+  padding: 0 0.6rem;
   height: 48px;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #4c84d0 0%, #2f5fa8 55%, #234c8a 100%);
-  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.25) inset, 0 -2px 8px rgba(0, 0, 0, 0.3);
+  background: var(--chrome);
+  color: var(--on-dark);
 }
 
 .backdrop {
@@ -23,54 +23,44 @@
 }
 
 .startButton {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: linear-gradient(180deg, #7fd67f 0%, #3fa93f 55%, #2c8a2c 100%);
-  border: 1px solid #1f6b1f;
-  border-radius: 6px;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.92rem;
-  padding: 0.4rem 1rem;
+  background: var(--mark);
+  border: none;
+  border-radius: 4px;
+  color: #221a00;
+  font: 700 0.95rem var(--font-display);
+  padding: 0.45rem 1rem;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
 }
 
 .startButton:hover {
-  background: linear-gradient(180deg, #93e093 0%, #4fbb4f 55%, #379637 100%);
+  background: var(--mark-strong);
 }
 
 .startMenu {
   position: absolute;
-  bottom: calc(100% + 8px);
+  bottom: calc(100% + 10px);
   left: 0;
-  min-width: 240px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 8px;
-  box-shadow: 0 12px 30px rgba(10, 30, 60, 0.4);
+  width: 290px;
+  background: var(--surface);
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
   overflow: hidden;
-  z-index: 501;
 }
 
 .startMenuHeader {
-  padding: 0.6rem 0.9rem;
-  background: linear-gradient(180deg, #6ba4e8 0%, #3d78c9 100%);
-  color: #ffffff;
+  padding: 0.8rem 0.9rem;
+  background: var(--surface-sunken);
+  border-bottom: 1px solid var(--border-dim);
+  color: var(--text);
 }
 
 .startMenuStory {
-  font-size: 0.7rem;
-  opacity: 0.85;
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
 .startMenuChapter {
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  font: 600 1rem var(--font-display);
 }
 
 .startMenuItem {
@@ -79,7 +69,7 @@
   text-align: left;
   background: transparent;
   border: none;
-  padding: 0.65rem 0.9rem;
+  padding: 0.7rem 0.9rem;
   font-size: 0.9rem;
   color: var(--text);
   cursor: pointer;
@@ -89,99 +79,91 @@
   background: var(--accent-muted);
 }
 
+.startMenuItem:focus-visible {
+  outline-offset: -3px;
+}
+
 .windowButtons {
   flex: 1;
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
+  gap: 0.25rem;
   min-width: 0;
-  overflow-x: auto;
   height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .windowButton {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 5px;
-  color: #ffffff;
-  padding: 0.35rem 0.7rem;
-  font-size: 0.85rem;
-  cursor: pointer;
-  white-space: nowrap;
+  gap: 0.45rem;
   flex-shrink: 0;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  background: transparent;
+  border: none;
+  border-top: 3px solid transparent;
+  color: var(--on-dark-muted);
+  padding: 0 0.8rem 3px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.windowButton span {
+  display: flex;
+}
+
+.windowButton span:first-child {
+  font-size: 1.1rem;
 }
 
 .windowButton:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
 }
 
 .windowButtonActive {
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--text-bright);
-  text-shadow: none;
-  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.12);
+  border-top-color: var(--mark);
+  color: #ffffff;
 }
 
 .windowButtonMinimized {
-  opacity: 0.65;
-  font-style: italic;
+  opacity: 0.75;
 }
 
-.windowButtonMinimized.windowButtonActive {
-  opacity: 1;
-  font-style: normal;
+.windowButton:focus-visible {
+  outline-offset: -3px;
 }
 
 .tray {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.15rem 0.5rem 0.15rem 0.7rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  gap: 0.9rem;
 }
 
 .panicButton {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  background: linear-gradient(180deg, #e8776a 0%, #c0392b 55%, #a52c1f 100%);
-  border: 1px solid #8f2417;
-  border-radius: 5px;
-  color: #ffffff;
-  font-weight: 700;
+  background: transparent;
+  border: 1px solid #d98177;
+  border-radius: 4px;
+  color: #f3b3ab;
   font-size: 0.82rem;
-  padding: 0.32rem 0.7rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
   cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
 }
 
 .panicButton:hover {
-  background: linear-gradient(180deg, #f08a7d 0%, #d1493a 55%, #b83527 100%);
-}
-
-.panicLabel {
-  white-space: nowrap;
-}
-
-@media (max-width: 620px) {
-  .panicLabel {
-    display: none;
-  }
+  background: var(--danger);
+  color: #ffffff;
 }
 
 .trayChapter {
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
-  max-width: 220px;
+  font-size: 0.82rem;
+  max-width: 240px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -191,22 +173,30 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  line-height: 1.15;
-  padding: 0.2rem 0.4rem;
-  border-radius: 5px;
-}
-
-.clock:hover {
-  background: rgba(255, 255, 255, 0.12);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .clockTime {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
 }
 
 .clockDate {
-  font-size: 0.68rem;
-  opacity: 0.85;
+  font-size: 0.7rem;
+  color: var(--on-dark-muted);
+}
+
+@media (max-width: 900px) {
+  .trayChapter,
+  .clock {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .panicLabel,
+  .windowButton span:last-child {
+    display: none;
+  }
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
   loadFullStory,
   mergeTablesUpToChapter,
@@ -15,6 +16,7 @@ import {
 import { formatStars, judgeArrest, rateRun } from "../engine/verdict";
 import { useStoryDatabase } from "../hooks/useStoryDatabase";
 import { useWindowManager, type WindowDefaults } from "../hooks/useWindowManager";
+import Icon from "./Icon";
 import MailClient from "./MailClient";
 import EvidenceFolder from "./EvidenceFolder";
 import TableViewer from "./TableViewer";
@@ -33,50 +35,19 @@ interface DesktopScreenProps {
   onExitToMenu: () => void;
 }
 
-type WindowKey = "mail" | "evidence" | "tables" | "sql" | "results" | "arrest";
+type WindowKey = "mail" | "evidence" | "tables" | "sql" | "arrest";
 
 interface WindowConfig extends WindowDefaults {
   label: string;
-  glyph: string;
+  glyph: ReactNode;
 }
 
 const WINDOW_CONFIG: Record<WindowKey, WindowConfig> = {
-  mail: { label: "Mail", glyph: "✉️", width: 400, height: 340, position: { x: 160, y: 20 } },
-  evidence: {
-    label: "Beweise",
-    glyph: "🗂️",
-    width: 400,
-    height: 340,
-    position: { x: 580, y: 20 },
-  },
-  sql: {
-    label: "SQL-Konsole",
-    glyph: "🖥️",
-    width: 440,
-    height: 360,
-    position: { x: 1000, y: 20 },
-  },
-  tables: {
-    label: "Tabellen",
-    glyph: "📊",
-    width: 400,
-    height: 340,
-    position: { x: 160, y: 380 },
-  },
-  results: {
-    label: "Ergebnis",
-    glyph: "📋",
-    width: 400,
-    height: 340,
-    position: { x: 580, y: 380 },
-  },
-  arrest: {
-    label: "Arrest-Tool",
-    glyph: "🚨",
-    width: 340,
-    height: 220,
-    position: { x: 1000, y: 400 },
-  },
+  mail: { label: "Mail", glyph: <Icon name="mail" />, width: 440, height: 430, position: { x: 128, y: 20 } },
+  evidence: { label: "Beweise", glyph: <Icon name="evidence" />, width: 440, height: 430, position: { x: 148, y: 90 } },
+  tables: { label: "Tabellen", glyph: <Icon name="tables" />, width: 460, height: 380, position: { x: 128, y: 280 } },
+  sql: { label: "SQL-Konsole", glyph: <Icon name="sql" />, width: 660, height: 640, position: { x: 604, y: 20 } },
+  arrest: { label: "Arrest-Tool", glyph: <Icon name="arrest" />, width: 440, height: 240, position: { x: 128, y: 420 } },
 };
 
 const DESKTOP_ICON_ORDER: WindowKey[] = [
@@ -156,7 +127,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
       setArrestError(null);
       setTransition(null);
       clearQueryState();
-      resetWindowsTo("mail");
+      resetWindowsTo(["sql", "mail"]);
     },
     [clearQueryState, resetWindowsTo],
   );
@@ -271,7 +242,6 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
       setSqlLastRun({ time, summary: "Fehler in der Abfrage", ok: false });
     }
     setQueryRunning(false);
-    openWindow("results");
   }
 
   async function handleResetDatabase() {
@@ -383,10 +353,10 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
             history={sqlHistory}
             lastRun={sqlLastRun}
             insertRef={sqlInsertRef}
-          />
+          >
+            <ResultsPane results={queryResults} error={queryError} />
+          </SqlConsole>
         );
-      case "results":
-        return <ResultsPane results={queryResults} error={queryError} />;
       case "arrest":
         return (
           <ArrestTool onSubmit={handleArrestSubmit} errorMessage={arrestError} />
@@ -438,6 +408,7 @@ function DesktopScreen({ storyId, storyPath, onExitToMenu }: DesktopScreenProps)
             position={win.position}
             size={win.size}
             zIndex={win.zIndex}
+            active={win.zIndex === wm.topZIndex}
             minimized={win.minimized}
             maximized={win.maximized}
             onClose={() => wm.close(win.key)}

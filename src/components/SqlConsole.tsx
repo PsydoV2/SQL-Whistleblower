@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent, MutableRefObject, UIEvent } from "react";
+import type { KeyboardEvent, MutableRefObject, ReactNode, UIEvent } from "react";
+import { tokenizeSql } from "../engine/sqlText";
 import styles from "./SqlConsole.module.css";
 
 export interface SqlRunInfo {
@@ -17,6 +18,8 @@ interface SqlConsoleProps {
   history: string[];
   lastRun: SqlRunInfo | null;
   insertRef: MutableRefObject<((token: string) => void) | null>;
+  /** Ergebnisbereich unter dem Editor. */
+  children: ReactNode;
 }
 
 function SqlConsole({
@@ -28,12 +31,15 @@ function SqlConsole({
   history,
   lastRun,
   insertRef,
+  children,
 }: SqlConsoleProps) {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const gutterRef = useRef<HTMLDivElement | null>(null);
   const pendingCaretRef = useRef<number | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
 
+  const highlightRef = useRef<HTMLPreElement | null>(null);
+  const tokens = useMemo(() => tokenizeSql(value), [value]);
   const lineCount = useMemo(() => value.split("\n").length, [value]);
 
   function handleRun() {
@@ -99,6 +105,10 @@ function SqlConsole({
     if (gutterRef.current) {
       gutterRef.current.scrollTop = event.currentTarget.scrollTop;
     }
+    if (highlightRef.current) {
+      const { scrollLeft, scrollTop } = event.currentTarget;
+      highlightRef.current.style.transform = `translate(${-scrollLeft}px, ${-scrollTop}px)`;
+    }
   }
 
   function loadFromHistory(entry: string) {
@@ -153,6 +163,14 @@ function SqlConsole({
             </div>
           ))}
         </div>
+        <div className={styles.code}>
+        <pre className={styles.highlight} ref={highlightRef} aria-hidden="true">
+          {tokens.map((token, index) => (
+            <span key={index} className={token.kind ? styles[token.kind] : undefined}>
+              {token.text}
+            </span>
+          ))}
+        </pre>
         <textarea
           ref={textareaRef}
           className={styles.textarea}
@@ -165,6 +183,7 @@ function SqlConsole({
           autoCapitalize="off"
           autoCorrect="off"
         />
+        </div>
       </div>
 
       <div className={styles.footer}>
@@ -176,7 +195,7 @@ function SqlConsole({
               {lastRun.time} · {lastRun.summary}
             </span>
           ) : (
-            <span className={styles.hint}>Strg/Cmd + Enter zum Ausführen</span>
+            <span className={styles.hint}>Bereit</span>
           )}
         </span>
         <button
@@ -184,9 +203,11 @@ function SqlConsole({
           onClick={handleRun}
           disabled={running}
         >
-          Ausführen
+          Ausführen <kbd className={styles.kbd}>Strg ↵</kbd>
         </button>
       </div>
+
+      <div className={styles.results}>{children}</div>
     </div>
   );
 }

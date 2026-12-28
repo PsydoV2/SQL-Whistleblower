@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import styles from "./Taskbar.module.css";
 
 export interface TaskbarWindowEntry {
   key: string;
   label: string;
-  glyph: string;
+  glyph: ReactNode;
   isActive: boolean;
   isMinimized: boolean;
 }
